@@ -18,14 +18,14 @@ concurrency:
 jobs:
   release:
     name: Build and publish release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -81,7 +81,7 @@ jobs:
     name: Publish Docker image
     # Only after the release itself succeeded, so a failed release leaves no image behind.
     needs: release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: read
@@ -89,7 +89,7 @@ jobs:
     env:
       IMAGE: ghcr.io/${{ github.repository_owner }}/helgas-katzenspiel
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
       # The same check as the local pipeline: the image must serve the page and its bundle.
       - name: Build and smoke-test the image

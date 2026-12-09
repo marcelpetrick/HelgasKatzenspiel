@@ -21,10 +21,10 @@ concurrency:
 jobs:
   image:
     name: Build and check image
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
       # The same check as the local pipeline: the image must serve the page and its bundle.
       - name: Build and smoke-test the image
