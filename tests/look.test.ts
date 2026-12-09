@@ -55,6 +55,7 @@ describe('jewellery, nail polish and decorations', () => {
     expect(outfitStyle(w, 'headband')).toBe('bow');
     expect(outfitStyle(w, 'earrings')).toBe('heart');
     expect(w.outfit.nails).toBe('nails-gold');
+    expect(outfitStyle(w, 'nails')).toBe('polish');
   });
 
   it('decorations are bought once, saved, and make cupboards fill faster', () => {

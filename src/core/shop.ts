@@ -9,7 +9,7 @@ import { cleanLook, DEFAULT_LOOK, type Look } from './look';
 export type Slot = 'top' | 'skirt' | 'headband' | 'shoes' | 'earrings' | 'nails';
 export type Supply = 'food' | 'treat' | 'milk';
 /** The shape of an accessory; plain clothes have none. */
-export type Accessory = 'ears' | 'band' | 'flowers' | 'bow' | 'clip-star' | 'clip-heart' | 'pearl' | 'heart' | 'star' | 'pants' | 'none';
+export type Accessory = 'ears' | 'band' | 'flowers' | 'bow' | 'clip-star' | 'clip-heart' | 'pearl' | 'heart' | 'star' | 'polish' | 'pants' | 'none';
 
 export interface WearItem {
   kind: 'wear';
@@ -130,11 +130,11 @@ export const CATALOG: readonly ShopItem[] = [
   wear('earrings', 'ear-herz', 'Herzchen-Ohrringe', '#ff5c8a', 4, 'heart'),
   wear('earrings', 'ear-stern', 'Sternchen-Ohrringe', '#ffd23f', 4, 'star'),
   wear('nails', 'nails-none', 'Ohne Nagellack', '#ffffff', 0, 'none'),
-  wear('nails', 'nails-rosa', 'Rosa Nagellack', '#ff7eb6', 2),
-  wear('nails', 'nails-rot', 'Roter Nagellack', '#e8283f', 2),
-  wear('nails', 'nails-lila', 'Lila Nagellack', '#9b6bff', 2),
-  wear('nails', 'nails-tuerkis', 'Türkiser Nagellack', '#2fd3cf', 2),
-  wear('nails', 'nails-gold', 'Glitzer-Goldlack', '#ffc83d', 4),
+  wear('nails', 'nails-rosa', 'Rosa Nagellack', '#ff7eb6', 2, 'polish'),
+  wear('nails', 'nails-rot', 'Roter Nagellack', '#e8283f', 2, 'polish'),
+  wear('nails', 'nails-lila', 'Lila Nagellack', '#9b6bff', 2, 'polish'),
+  wear('nails', 'nails-tuerkis', 'Türkiser Nagellack', '#2fd3cf', 2, 'polish'),
+  wear('nails', 'nails-gold', 'Glitzer-Goldlack', '#ffc83d', 4, 'polish'),
   { kind: 'supply', id: 'food', name: 'Katzenfutter', icon: '🥫', price: 2 },
   { kind: 'supply', id: 'treat', name: 'Leckerli', icon: '🐟', price: 1 },
   { kind: 'supply', id: 'milk', name: 'Katzenmilch', icon: '🥛', price: 1 },

@@ -36,7 +36,7 @@ export function girlLook(w: Wardrobe): GirlLook {
     shoes: outfitColor(w, 'shoes'),
     hairAcc: { style: outfitStyle(w, 'headband'), color: outfitColor(w, 'headband') },
     earrings: { style: outfitStyle(w, 'earrings'), color: outfitColor(w, 'earrings') },
-    nails: outfitStyle(w, 'nails') === 'none' ? null : outfitColor(w, 'nails'),
+    nails: outfitStyle(w, 'nails') === 'polish' ? outfitColor(w, 'nails') : null,
     backpack: w.wearBackpack,
   };
 }
