@@ -12,7 +12,7 @@
   `src/ui/text.ts`; nur die Namen der Dinge (Katalog, Rezepte, Frisuren, Katzenfarben, Räume) stehen als
   Daten neben ihren Regeln in `src/core`.
 - Jede neue Aktion bekommt ein Geräusch (`src/audio.ts`) und, wenn nötig, einen Hinweis im HUD.
-- Die Anforderungen stehen in [`visions.md`](visions.md). Neue Wünsche dort eintragen, bevor sie
+- Die Anforderungen stehen in [`visions.md`](docs/visions.md). Neue Wünsche dort eintragen, bevor sie
   umgesetzt werden.
 - Freundlich, niedlich, bunt: keine Waffen, kein Blut, kein Kampf, kein Krieg. Erstmal nur Katzen
   (keine Hamster, keine Hunde).

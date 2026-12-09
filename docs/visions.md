@@ -9,7 +9,7 @@ Kampf, kein Krieg.
 
 ## Aussehen & Technik
 
-1. Grafikstil wie [Allium Assault](../AlliumAssault/) (3D, weiche Formen, Hügel, See, Bäume), aber mit Katzen.
+1. Grafikstil wie [Allium Assault](https://github.com/marcelpetrick/AlliumAssault) (3D, weiche Formen, Hügel, See, Bäume), aber mit Katzen.
 2. Läuft im Browser, gebaut mit Babylon.js.
 3. Die Oberfläche ist auf Deutsch.
 

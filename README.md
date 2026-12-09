@@ -12,7 +12,6 @@
 [![Pages](https://github.com/marcelpetrick/HelgasKatzenspiel/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/marcelpetrick/HelgasKatzenspiel/actions/workflows/pages.yml)
 [![Release](https://img.shields.io/github/v/release/marcelpetrick/HelgasKatzenspiel?sort=semver)](https://github.com/marcelpetrick/HelgasKatzenspiel/releases/latest)
 [![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
-[![Coverage ≥ 95 %](https://img.shields.io/badge/coverage-%E2%89%A595%25-brightgreen.svg)](vite.config.ts)
 [![Babylon.js](https://img.shields.io/github/package-json/dependency-version/marcelpetrick/HelgasKatzenspiel/@babylonjs/core?label=Babylon.js&color=bb464b)](https://www.babylonjs.com/)
 [![TypeScript](https://img.shields.io/github/package-json/dependency-version/marcelpetrick/HelgasKatzenspiel/dev/typescript?label=TypeScript&logo=typescript&logoColor=white&color=3178c6)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/github/package-json/dependency-version/marcelpetrick/HelgasKatzenspiel/dev/vite?label=Vite&logo=vite&logoColor=white&color=646cff)](https://vite.dev/)
@@ -28,7 +27,7 @@ _Ein niedliches, buntes Browserspiel: Ein Mädchen streichelt und versorgt ganz 
 fliegt, geht zur Schule, verdient Münzen, kauft im Katzenladen ein und schmückt ihr Haus._
 
 It is designed together with Helga, who decides what goes in; her wishes are collected in
-[`visions.md`](visions.md). The look follows [Allium Assault](https://github.com/marcelpetrick/AlliumAssault).
+[`visions.md`](docs/visions.md). The look follows [Allium Assault](https://github.com/marcelpetrick/AlliumAssault).
 
 **Author: Marcel Petrick <mail@marcelpetrick.it>** · **License: GPLv3 or later, see [`LICENSE`](LICENSE).**
 **Note: this project is generated with AI.**
@@ -116,7 +115,8 @@ sparkles, a doorbell, a shop bell), made with the Web Audio API, no sound files.
 Requires Node.js 24.
 
 ```sh
-npm install
+npm ci
+npx playwright install chromium firefox  # for the local browser tests
 npm run dev        # http://localhost:5273
 ```
 

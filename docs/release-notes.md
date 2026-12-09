@@ -35,7 +35,7 @@ fliegt, geht zur Schule, verdient Münzen, kauft im Katzenladen ein und schmück
   Webserver ausliefern (z. B. `npx serve`) und im Browser öffnen.
 - **Docker:** Das Image wird nach dem GitHub-Release in einem eigenen Job veröffentlicht. Falls es
   noch fehlt, den Release-Workflow prüfen und den fehlgeschlagenen Image-Job erneut starten. Das
-  Das Container-Paket bleibt privat, deshalb zuerst mit einem GitHub-Token
+  Container-Paket bleibt privat, deshalb zuerst mit einem GitHub-Token
   (Recht `read:packages`) anmelden: `docker login ghcr.io -u <github-name>`. Dann
   `docker run --rm -p 8080:80 ghcr.io/marcelpetrick/helgas-katzenspiel:<version>` und
   <http://localhost:8080> öffnen.
