@@ -12,6 +12,8 @@
 [![Pages](https://github.com/marcelpetrick/HelgasKatzenspiel/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/marcelpetrick/HelgasKatzenspiel/actions/workflows/pages.yml)
 [![Release](https://img.shields.io/github/v/release/marcelpetrick/HelgasKatzenspiel?sort=semver)](https://github.com/marcelpetrick/HelgasKatzenspiel/releases/latest)
 [![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
+[![Line coverage](https://img.shields.io/endpoint?url=https://marcelpetrick.github.io/HelgasKatzenspiel/coverage/lines.json)](https://marcelpetrick.github.io/HelgasKatzenspiel/coverage/summary.json)
+[![Branch coverage](https://img.shields.io/endpoint?url=https://marcelpetrick.github.io/HelgasKatzenspiel/coverage/branches.json)](https://marcelpetrick.github.io/HelgasKatzenspiel/coverage/summary.json)
 [![Babylon.js](https://img.shields.io/github/package-json/dependency-version/marcelpetrick/HelgasKatzenspiel/@babylonjs/core?label=Babylon.js&color=bb464b)](https://www.babylonjs.com/)
 [![TypeScript](https://img.shields.io/github/package-json/dependency-version/marcelpetrick/HelgasKatzenspiel/dev/typescript?label=TypeScript&logo=typescript&logoColor=white&color=3178c6)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/github/package-json/dependency-version/marcelpetrick/HelgasKatzenspiel/dev/vite?label=Vite&logo=vite&logoColor=white&color=646cff)](https://vite.dev/)
@@ -158,25 +160,32 @@ GitHub Pages uses **GitHub Actions** as its publishing source.
 ./localPipeline.sh --no-e2e  # skip the browser tests
 ```
 
-| Stage     | What it checks                                                       |
-| --------- | -------------------------------------------------------------------- |
-| install   | `npm ci` when `node_modules` does not match `package-lock.json`      |
-| eslint    | type-aware `typescript-eslint` strict rules                          |
-| prettier  | formatting                                                           |
-| stylelint | CSS                                                                  |
-| markdown  | markdownlint                                                         |
-| typecheck | `tsc --noEmit`, strict                                               |
-| coverage  | Vitest unit tests of the game rules in `src/core`, ≥ 95 % enforced   |
-| build     | Vite production build                                                |
-| e2e       | Playwright in headless Chromium (locally also Firefox and two tabs)  |
-| docker    | builds the image and checks it serves the game (`--no-docker` skips) |
+| Stage        | What it checks                                                       |
+| ------------ | -------------------------------------------------------------------- |
+| install      | `npm ci` when `node_modules` does not match `package-lock.json`      |
+| eslint       | type-aware `typescript-eslint` strict rules                          |
+| prettier     | formatting                                                           |
+| stylelint    | CSS                                                                  |
+| markdown     | markdownlint                                                         |
+| typecheck    | `tsc --noEmit`, strict                                               |
+| coverage     | Vitest unit tests for `src/core`, 99% line and branch minimum        |
+| coverage-all | Vitest measures all production TypeScript using Node and Chromium    |
+| build        | Vite production build                                                |
+| e2e          | Playwright in headless Chromium (locally also Firefox and two tabs)  |
+| docker       | builds the image and checks it serves the game (`--no-docker` skips) |
 
 GitHub Actions runs the same script: [`ci.yml`](.github/workflows/ci.yml) on every push,
 [`docker.yml`](.github/workflows/docker.yml) builds and checks the image, and
 [`pages.yml`](.github/workflows/pages.yml) publishes the playable site. Tags are handled by
 [`release.yml`](.github/workflows/release.yml), which makes the release and then publishes the image.
 
-Single steps: `npm test`, `npm run coverage`, `npm run lint`, `npm run typecheck`, `npm run e2e`,
+`npm run coverage` measures the game rules. `npm run coverage:all` produces an LCOV report and a
+JSON summary for all production TypeScript in `coverage/whole-game/`. `npm run coverage:check`
+also checks the 99% line and branch targets. CI and the release workflow require both targets via
+`./localPipeline.sh --coverage-gate`. The README coverage badges display the measured results
+published by the Pages workflow.
+
+Other single steps are `npm test`, `npm run lint`, `npm run typecheck`, `npm run e2e` and
 `npm run format` (auto-fix formatting).
 
 ## Scripts

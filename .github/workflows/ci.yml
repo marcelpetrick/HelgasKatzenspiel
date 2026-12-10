@@ -35,9 +35,20 @@ jobs:
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
 
-      # Exactly what runs locally before every commit.
+      # Enable the repository-wide quality gate for GitHub CI.
       # The Docker image is built and checked by docker.yml; building it here too would be a duplicate.
-      - run: ./localPipeline.sh --no-docker
+      - run: ./localPipeline.sh --no-docker --coverage-gate
+
+      - name: Upload whole-game coverage
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: coverage
+          path: |
+            coverage/whole-game/coverage-summary.json
+            coverage/whole-game/lcov.info
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload Playwright results
         if: failure()

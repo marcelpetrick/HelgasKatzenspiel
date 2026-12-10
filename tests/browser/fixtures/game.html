@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it> -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Helgas Katzenspiel</title>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <div id="ui"></div>
+    <script>
+      // This embedded page loads Vite's transformed modules outside the Vitest runner iframe.
+      globalThis.__vitest_browser_runner__ = { wrapDynamicImport: (load, specifier) => load(specifier) };
+      document.getElementById(new URL(location.href).searchParams.get('omit'))?.remove();
+      window.addEventListener('error', (event) => {
+        document.documentElement.dataset.bootstrapError = event.message;
+      });
+    </script>
+    <script type="module" src="../../../src/main.ts"></script>
+  </body>
+</html>

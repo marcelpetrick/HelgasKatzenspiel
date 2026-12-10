@@ -1,6 +1,6 @@
 {
   "name": "helgas-katzenspiel",
-  "version": "0.18.3",
+  "version": "0.18.4",
   "description": "Ein niedliches Katzenspiel für den Browser: Ein Mädchen streichelt und versorgt ganz viele Katzen.",
   "private": true,
   "type": "module",
@@ -17,7 +17,9 @@
     "coverage": "vitest run --coverage",
     "e2e": "playwright test",
     "pipeline": "./localPipeline.sh",
-    "screenshots": "node scripts/screenshot.mjs"
+    "screenshots": "node scripts/screenshot.mjs",
+    "coverage:all": "vitest run --coverage --mode whole-game-coverage",
+    "coverage:check": "npm run coverage:all -- --coverage.thresholds.lines=99 --coverage.thresholds.branches=99"
   },
   "dependencies": {
     "@babylonjs/core": "9.39.0"
@@ -26,6 +28,7 @@
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.2",
     "@types/node": "24.19.4",
+    "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.16.0",
     "globals": "17.15.0",

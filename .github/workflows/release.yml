@@ -61,7 +61,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       # A release ships only what passed the whole gate.
-      - run: ./localPipeline.sh --no-docker
+      - run: ./localPipeline.sh --no-docker --coverage-gate
 
       - name: Package static build
         run: |

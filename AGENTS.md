@@ -63,7 +63,7 @@ explizit importieren.
 - Direkt auf `main`, atomare Commits, Conventional Commits.
 - Jeder Commit hebt die Version in `package.json` an: Patch für Kleines, Minor für neue Features.
 - Vor jedem Commit: `./localPipeline.sh` muss grün sein (GitHub Actions führt dasselbe aus).
-- Coverage von `src/core` ≥ 95 %; neue Regeln gehören nach `src/core` und bekommen Tests.
+- Zeilen- und Zweigabdeckung von `src/core` ≥ 99 %; neue Regeln gehören nach `src/core` und bekommen Tests.
 - Neue Dateien bekommen den SPDX-Header (GPL-3.0-or-later, Marcel Petrick).
 - Pushen nach `main` ist erlaubt, wenn die Pipeline grün ist. Releases entstehen über Tags `vX.Y.Z`
   (Workflow `release.yml`); erst nach einem erfolgreichen Release landet

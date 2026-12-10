@@ -4,7 +4,7 @@
 #
 # localPipeline.sh — the full quality gate, run before every commit. GitHub Actions runs the same.
 #
-# Usage: ./localPipeline.sh [--no-e2e] [--no-docker] [--help]
+# Usage: ./localPipeline.sh [--no-e2e] [--no-docker] [--coverage-gate] [--help]
 #
 # Stages, in order; the first failure stops the run:
 #   1. install     npm ci when node_modules does not match package-lock.json
@@ -13,10 +13,11 @@
 #   4. stylelint   CSS lint
 #   5. markdown    markdownlint on every .md file
 #   6. typecheck   tsc --noEmit (strict)
-#   7. coverage    Vitest unit tests with ≥ 95 % coverage of src/core enforced
+#   7. coverage    Vitest unit tests with 99% line and branch coverage of src/core enforced
 #   8. build       production build into dist/
-#   9. e2e         Playwright in headless Chromium (locally also saving in Firefox) against the built game (skip with --no-e2e)
-#  10. docker      build the Docker image and check it serves the game (scripts/docker-check.sh;
+#   9. coverage-all  whole-game coverage in Node and headless Chromium (--coverage-gate requires 99%)
+#  10. e2e         Playwright in headless Chromium (locally also saving in Firefox) against the built game (skip with --no-e2e)
+#  11. docker      build the Docker image and check it serves the game (scripts/docker-check.sh;
 #                  skip with --no-docker, skipped automatically when Docker is not available)
 #
 # A summary with the duration of each stage is printed at the end. Exit code 0 means all green.
@@ -29,12 +30,14 @@ cd "$ROOT_DIR" || exit 1
 
 RUN_E2E=true
 RUN_DOCKER=true
+COVERAGE_COMMAND=coverage:all
 for arg in "$@"; do
   case "$arg" in
     --no-e2e) RUN_E2E=false ;;
     --no-docker) RUN_DOCKER=false ;;
+    --coverage-gate) COVERAGE_COMMAND=coverage:check ;;
     -h | --help)
-      sed -n '5,23p' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '5,24p' "$0" | sed 's/^# \{0,1\}//'
       exit 0
       ;;
     *)
@@ -106,6 +109,11 @@ stage markdown npx markdownlint-cli2 "**/*.md"
 stage typecheck npx tsc --noEmit
 stage coverage npx vitest run --coverage
 stage build npx vite build
+if [[ "$RUN_E2E" == true || "$COVERAGE_COMMAND" == coverage:check ]]; then
+  stage coverage-all npm run "$COVERAGE_COMMAND"
+else
+  SUMMARY+=("  ⏭  coverage-all skipped (--no-e2e)")
+fi
 if [[ "$RUN_E2E" == true ]]; then
   stage e2e npx playwright test
 else

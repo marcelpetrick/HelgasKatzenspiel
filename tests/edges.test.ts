@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { Game, type Input } from '../src/core/game';
 import { restore, SAVE_VERSION } from '../src/core/save';
-import { BEACH_X, BUILDINGS, BUSHES, groundY, INTERIOR_X, sandiness, SEA_X } from '../src/core/world';
+import { BEACH_X, BUILDINGS, type Building, BUSHES, type Bush, groundY, INTERIOR_X, outsideDoor, sandiness, SEA_X, SHELVES } from '../src/core/world';
 
 const idle: Input = { left: false, right: false, jump: false, fly: false, pet: false, magic: false };
 const tap = (g: Game, input: Partial<Input>) => {
@@ -30,6 +30,51 @@ function lonely(): Game {
 }
 
 describe('edge cases', () => {
+  it('can finish the countdown in a small garden with too few distant bushes', () => {
+    const bushes = BUSHES as Bush[];
+    const previous = bushes.splice(0, bushes.length);
+    const g = lonely();
+    const indoors = g.cats[0];
+    indoors.place = 'house';
+    try {
+      const local = previous.slice(0, g.cats.length).map((bush, index) => ({ ...bush, x: g.girl.x + 1 + index }));
+      bushes.push(...local);
+      tap(g, { seek: true });
+      expect(g.seek?.cats).toHaveLength(g.cats.length - 1);
+      g.step(3.2, idle);
+      expect(g.seek?.phase).toBe('seek');
+      expect(indoors.mood).toBe('sit');
+      expect(g.cats.slice(1).every((cat) => cat.mood === 'hidden')).toBe(true);
+    } finally {
+      bushes.splice(0, bushes.length, ...previous);
+    }
+  });
+
+  it('stays still when a hiding cat loses its chosen spot', () => {
+    const g = lonely();
+    const cat = g.cats[0];
+    cat.mood = 'toHide';
+    const { x, z } = cat;
+    tap(g, {});
+    expect(cat).toMatchObject({ x, z });
+    expect(Number.isFinite(cat.y)).toBe(true);
+  });
+
+  it('returns to the house door when a saved shop no longer has a matching building', () => {
+    const g = lonely();
+    const exit = SHELVES.find(({ id }) => id === 'exit')!;
+    const buildings = BUILDINGS as Building[];
+    const index = buildings.findIndex(({ id }) => id === 'shop');
+    const [shop] = buildings.splice(index, 1);
+    try {
+      Object.assign(g.girl, { place: 'shop', x: exit.x, z: exit.z, onGround: true });
+      tap(g, { enter: true });
+      expect(g.girl).toMatchObject({ place: 'garden', ...outsideDoor(buildings[0]) });
+    } finally {
+      buildings.splice(index, 0, shop);
+    }
+  });
+
   it('the beach: sand only at the far end, and the ground slopes down into the sea', () => {
     expect(sandiness(100)).toBe(0);
     expect(sandiness(BEACH_X + 10)).toBe(1);
@@ -106,20 +151,35 @@ describe('edge cases', () => {
     expect(cat.toy).toBeNull();
   });
 
-  it('the mouse runs away to the left from a cat on its right', () => {
+  it.each([-1, 1] as const)('the mouse runs away from a cat on the opposite side (%i)', (direction) => {
     const g = lonely();
     g.wardrobe.toys.push('mouse');
-    g.girl.facing = -1;
+    g.girl.facing = direction;
     const cat = g.cats[0];
-    cat.x = 196;
+    cat.x = g.girl.x + 4 * direction;
     cat.z = 0;
     cat.mood = 'play';
     tap(g, { toy: true });
     const mouse = g.toys[0];
     mouse.vx = 0;
-    mouse.x = cat.x - 1;
+    mouse.x = cat.x + direction;
     tap(g, {});
-    expect(mouse.vx).toBeLessThan(0);
+    expect(Math.sign(mouse.vx)).toBe(direction);
+  });
+
+  it('petting a cat that is eating frees the bowl without consuming its food', () => {
+    const g = lonely();
+    const cat = g.cats[0];
+    cat.x = 201;
+    cat.z = 0;
+    const bowl = g.pushBowl({ kind: 'food', x: 201, z: 0, place: 'garden', portions: 2 });
+    cat.bowl = bowl.id;
+    cat.mood = 'eat';
+    bowl.eater = cat.id;
+    tap(g, { pet: true });
+    expect(bowl.eater).toBeNull();
+    expect(bowl.portions).toBe(2);
+    expect(cat.bowl).toBeNull();
   });
 
   it('cats walking to a bowl from behind a building come forward first', () => {

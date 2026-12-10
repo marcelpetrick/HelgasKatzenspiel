@@ -8,15 +8,14 @@ fliegt, geht zur Schule, verdient Münzen, kauft im Katzenladen ein und schmück
 
 ## Neu in dieser Version
 
-- Das Spiel ist jetzt öffentlich und kann ohne Installation direkt auf GitHub Pages gespielt werden.
-- Babylon.js, Vite, ESLint, Stylelint, globale Typen und die Node.js-24-Typen wurden auf ihre
-  neuesten kompatiblen Versionen aktualisiert; Vitest und die Testabdeckung auf Version 5.0.3.
-- Nur ein Tab kann gleichzeitig spielen. Ein zweiter wartet, bis das erste Spiel geschlossen ist, und
-  lädt dann dessen letzten Spielstand.
-- Die Schule verwirft Antworten aus abgebrochenen Aufgaben; Schaltflächen lassen sich wieder mit der
-  Tastatur bedienen. Überschüssige Herzen zählen für das nächste Katzenbaby weiter.
-- Der Release-Ablauf prüft vor der Veröffentlichung, dass der Tag auf `main` liegt und neuer als die
-  bisherigen Releases ist. Ein erneut ausgeführter älterer Image-Job setzt `latest` nicht zurück.
+- Die Abhängigkeiten für Spiel, Tests und Dokumentation wurden aktualisiert. Der npm-Audit
+  der neuen Lockdatei meldet keine bekannten Sicherheitslücken.
+- Das Docker-Webpaket verwendet die aktuelle stabile nginx-Reihe.
+- Gekaufter Nagellack ist jetzt an den Händen der Spielfigur zu sehen.
+- Die Tests erfassen jetzt auch die Oberfläche, die 3D-Szene und den Ton. Die CI prüft die
+  Zeilen- und Zweigabdeckung des Spiels.
+- Die Spielvision steht jetzt in `docs/visions.md`. Die Anleitung verlinkt weiterhin direkt
+  darauf und erklärt die Installation der Testbrowser.
 
 ## Was drin ist
 
