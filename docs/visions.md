@@ -65,6 +65,9 @@ Kampf, kein Krieg.
 28. Münzen tauchen auf, wenn sich Katzen freuen — auf dem Küchentisch, in Schüsseln, im Bad, im Anziehschrank.
 29. Mit Münzen kauft man Futter, Trinken, Spielzeug, Kleidung und Deko fürs Haus.
 
+- In der Schule zwei eigene Übungsarten anbieten: Plus mit zwei Summanden und Ergebnissen von
+  101 bis 120 sowie das kleine Einmaleins von 1 × 1 bis 10 × 10.
+
 ## Vorerst nicht
 
 - Hamster und Hunde — erstmal nur Katzen.

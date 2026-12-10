@@ -92,6 +92,7 @@ it('gives feedback for wrong answers and lets the player try another lesson', ()
   menu.key('Escape');
   expect(onEvent).not.toHaveBeenCalled();
   click('.level-btn');
+  expect(onEvent).toHaveBeenCalledExactlyOnceWith({ type: 'start' });
   for (let question = 0; question < 5; question++) {
     const [, a, b] = /^(\d+) \+ (\d+) = \?$/.exec(panel.querySelector('.school-sum')!.textContent)!;
     const answer = Number(a) + Number(b);
@@ -101,13 +102,13 @@ it('gives feedback for wrong answers and lets the player try another lesson', ()
     expect(buttons[index].classList.contains('wrong')).toBe(true);
     expect(panel.querySelector('.school-feedback')?.textContent).toBe(TEXT.school.wrong(answer));
     menu.key(`Numpad${index + 1}`);
-    expect(onEvent).toHaveBeenCalledTimes(question + 1);
+    expect(onEvent).toHaveBeenCalledTimes(question + 2);
     vi.advanceTimersByTime(1700);
   }
   expect(onEvent).toHaveBeenLastCalledWith({ type: 'done', grade: 6, coins: 0 });
   expect(panel.querySelector('.report-coins')?.textContent).toBe(TEXT.school.noCoins);
   click('.report-actions button:first-child');
-  expect(panel.querySelectorAll('.level-btn')).toHaveLength(3);
+  expect(panel.querySelectorAll('.level-btn')).toHaveLength(5);
   click('.shop-close');
   expect(menu.isOpen).toBe(false);
 });

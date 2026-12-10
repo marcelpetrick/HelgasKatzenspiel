@@ -3,7 +3,7 @@
 
 /** School: sums to solve, a German grade (1 best … 6) and coins for good grades. */
 
-export type Level = 'leicht' | 'mittel' | 'schwer';
+export type Level = 'leicht' | 'mittel' | 'schwer' | 'plus-bis-120' | 'einmaleins';
 export type Op = '+' | '−' | '×';
 
 export interface Task {
@@ -21,6 +21,8 @@ export const LEVELS: readonly { id: Level; name: string }[] = [
   { id: 'leicht', name: 'Leicht' },
   { id: 'mittel', name: 'Mittel' },
   { id: 'schwer', name: 'Schwer' },
+  { id: 'plus-bis-120', name: 'Plus bis 120' },
+  { id: 'einmaleins', name: 'Kleines Einmaleins' },
 ];
 
 const int = (rng: () => number, from: number, to: number): number => from + Math.floor(rng() * (to - from + 1));
@@ -29,7 +31,19 @@ export function makeTask(rng: () => number, level: Level): Task {
   let a: number;
   let b: number;
   let op: Op;
-  if (level === 'leicht') {
+  let choiceLimit = Infinity;
+  if (level === 'plus-bis-120') {
+    op = '+';
+    const total = int(rng, 101, 120);
+    a = int(rng, 1, total - 1);
+    b = total - a;
+    choiceLimit = 120;
+  } else if (level === 'einmaleins') {
+    op = '×';
+    a = int(rng, 1, 10);
+    b = int(rng, 1, 10);
+    choiceLimit = 100;
+  } else if (level === 'leicht') {
     op = '+';
     a = int(rng, 0, 9);
     b = int(rng, 1, 10 - a);
@@ -50,19 +64,19 @@ export function makeTask(rng: () => number, level: Level): Task {
     }
   }
   const answer = op === '+' ? a + b : op === '−' ? a - b : a * b;
-  return { a, b, op, answer, choices: choicesFor(rng, answer) };
+  return { a, b, op, answer, choices: choicesFor(rng, answer, choiceLimit) };
 }
 
-function choicesFor(rng: () => number, answer: number): number[] {
+function choicesFor(rng: () => number, answer: number, limit: number): number[] {
   const set = new Set([answer]);
   const spread = Math.max(3, Math.round(answer * 0.2));
   let guard = 0;
   while (set.size < 4 && guard++ < 100) {
     const wrong = answer + (rng() < 0.5 ? -1 : 1) * int(rng, 1, spread);
-    if (wrong >= 0) set.add(wrong);
+    if (wrong >= 0 && wrong <= limit) set.add(wrong);
   }
-  // Tiny answers (0, 1) may not have enough neighbours below; fill upwards.
-  for (let n = answer + 1; set.size < 4; n++) set.add(n);
+  // Fill missing choices from above the answer, or from below when it is near the limit.
+  for (let n = Math.min(answer + 1, limit - 3); set.size < 4; n++) set.add(n);
   const list = [...set];
   for (let i = list.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
@@ -88,7 +102,7 @@ export function grade(correct: number, total: number): number {
 
 export const GRADE_NAMES = ['', 'sehr gut', 'gut', 'befriedigend', 'ausreichend', 'mangelhaft', 'ungenügend'] as const;
 
-/** Coins for a grade; harder lessons pay more. */
+/** Coins for a grade; harder and focused practice lessons use the highest reward. */
 export function coinsFor(g: number, level: Level): number {
   const base = [0, 10, 7, 5, 3, 1, 0][g] ?? 0;
   return base * (level === 'leicht' ? 1 : level === 'mittel' ? 2 : 3);

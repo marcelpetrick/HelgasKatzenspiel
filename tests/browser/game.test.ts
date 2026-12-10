@@ -254,17 +254,25 @@ it('connects completed game actions to the corresponding on-screen and audio fee
   }
 });
 
-it('awards coins for a complete lesson and lets the player go home', () => {
-  const { game, school } = window.__katzen.app;
+it.each([
+  ['Leicht', '+', 10],
+  ['Plus bis 120', '+', 30],
+  ['Kleines Einmaleins', '×', 30],
+] as const)('awards coins for a complete %s lesson and lets the player go home', (name, operation, reward) => {
+  const { game, school, sound } = window.__katzen.app;
+  const playSound = vi.spyOn(sound, 'play');
   const money = game.money;
   vi.useFakeTimers();
   try {
     school.open();
-    document.querySelector<HTMLButtonElement>('.school .level-btn')!.click();
+    const levels = [...document.querySelectorAll<HTMLButtonElement>('.school .level-btn')];
+    levels.find((button) => button.querySelector('.level-name')?.textContent === name)!.click();
+    expect(playSound).toHaveBeenCalledWith('click');
     for (let question = 0; question < 5; question++) {
       const sum = document.querySelector('.school-sum')!.textContent;
-      const [, left, operator, right] = /^(\d+) ([+−]) (\d+) = \?$/.exec(sum)!;
-      const answer = Number(left) + (operator === '+' ? Number(right) : -Number(right));
+      const [, left, operator, right] = /^(\d+) ([+×]) (\d+) = \?$/.exec(sum)!;
+      expect(operator).toBe(operation);
+      const answer = operation === '+' ? Number(left) + Number(right) : Number(left) * Number(right);
       const choices = [...document.querySelectorAll<HTMLButtonElement>('.answer-btn')];
       const choice = choices.findIndex((button) => Number(button.textContent) === answer);
       expect(choice).toBeGreaterThanOrEqual(0);
@@ -274,11 +282,12 @@ it('awards coins for a complete lesson and lets the player go home', () => {
       vi.advanceTimersByTime(900);
     }
     expect(document.querySelector('.report-grade')?.textContent).toBe('1');
-    expect(game.money).toBe(money + 10);
+    expect(game.money).toBe(money + reward);
     document.querySelector<HTMLButtonElement>('.report-actions button:last-child')!.click();
     expect(school.isOpen).toBe(false);
     expect(game.girl.place).toBe('house');
   } finally {
+    playSound.mockRestore();
     school.close();
     vi.useRealTimers();
   }

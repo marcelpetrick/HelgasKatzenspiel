@@ -7,7 +7,7 @@ import { el } from './dom';
 import { TEXT } from './text';
 
 /** What happened in class, for sounds and paying out coins. */
-export type SchoolEvent = { type: 'answer'; right: boolean } | { type: 'done'; grade: number; coins: number } | { type: 'home' };
+export type SchoolEvent = { type: 'start' } | { type: 'answer'; right: boolean } | { type: 'done'; grade: number; coins: number } | { type: 'home' };
 
 /** The classroom: pick how hard, solve five sums, get a report card with a grade and coins. */
 export class SchoolMenu {
@@ -89,6 +89,7 @@ export class SchoolMenu {
     this.index = 0;
     this.correct = 0;
     this.showTask();
+    this.onEvent({ type: 'start' });
   }
 
   private showTask(): void {

@@ -8,21 +8,16 @@ fliegt, geht zur Schule, verdient Münzen, kauft im Katzenladen ein und schmück
 
 ## Neu in dieser Version
 
-- Die Abhängigkeiten für Spiel, Tests und Dokumentation wurden aktualisiert. Der npm-Audit
-  der neuen Lockdatei meldet keine bekannten Sicherheitslücken.
-- Das Docker-Webpaket verwendet die aktuelle stabile nginx-Reihe.
-- Gekaufter Nagellack ist jetzt an den Händen der Spielfigur zu sehen.
-- Die Tests erfassen jetzt auch die Oberfläche, die 3D-Szene und den Ton. Die CI prüft die
-  Zeilen- und Zweigabdeckung des Spiels.
-- Die Spielvision steht jetzt in `docs/visions.md`. Die Anleitung verlinkt weiterhin direkt
-  darauf und erklärt die Installation der Testbrowser.
+- **Plus bis 120** übt das Addieren von zwei Zahlen mit Ergebnissen zwischen 101 und 120.
+- **Kleines Einmaleins** übt Malaufgaben von 1 × 1 bis 10 × 10.
+- Beide Übungsarten haben fünf Aufgaben. Für eine Eins gibt es 30 Münzen.
 
 ## Was drin ist
 
 - Garten mit Schule, Haus und Katzenladen; laufen in alle Richtungen, springen, fliegen, zaubern.
 - Katzen streicheln, füttern, Milch geben, hochnehmen und mit ihnen fliegen; Wollknäuel zum Spielen.
 - Haus mit Küche (Schüsseln für Milch und Futter), Flur, Bad und Schlafzimmer; Münzen in den Schränken.
-- Schule mit Rechenaufgaben in drei Stufen, Zeugnis und Münzen für gute Noten.
+- Schule mit drei Schwierigkeitsstufen und zwei Übungsarten, Zeugnis und Münzen für gute Noten.
 - Katzenladen: Kleidung, Haarschmuck, Ohrringe, Nagellack, Katzensachen, Deko und neue Katzen.
 - „Meine Figur“ (F) und „Meine Katzen“ (M): Aussehen, Namen, Farben und Größen.
 - Katzenbabys, wachsende und rundere Katzen, Speichern mit S, niedliche Geräusche.

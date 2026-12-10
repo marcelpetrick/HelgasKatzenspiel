@@ -89,7 +89,9 @@ a sunshade. Walk up into a door to go in.
   Everything bought in the shop is kept in the wardrobe.
 - **Cat shop:** four shelves (clothes, cat things, kitchen things, decoration); Enter at a shelf opens
   that page of the shop. A cat keeps the till; a new cat bought here waits outside the door.
-- **School:** five sums at one of three levels; the grade (1–6) earns up to 30 coins.
+- **School:** choose one of three difficulty levels or practise two-number addition with totals from
+  101 to 120 or multiplication from 1 × 1 to 10 × 10. Each lesson has five questions and pays up to
+  30 coins.
 
 **Coins.** A happy cat drops a coin every three hearts; after 60 hearts every two, after 250 every
 heart. Walk over a coin to collect it. In the house, coins also appear on the table, in the bowls, on

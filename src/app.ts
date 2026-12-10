@@ -250,6 +250,10 @@ export class App {
   }
 
   private onSchool(e: SchoolEvent): void {
+    if (e.type === 'start') {
+      this.sound.play('click');
+      return;
+    }
     if (e.type === 'answer') {
       this.sound.play(e.right ? 'found' : 'nope');
       return;
