@@ -7,6 +7,9 @@ import { App } from '../../src/app';
 import { Game } from '../../src/core/game';
 import { clearSave, loadGame, saveGame } from '../../src/ui/save';
 import { TEXT } from '../../src/ui/text';
+import { eventually, START } from './patience';
+
+vi.setConfig({ testTimeout: START });
 
 it('keeps the saved game and explains the problem when the browser refuses the play lock', async () => {
   const canvas = document.createElement('canvas');
@@ -24,7 +27,7 @@ it('keeps the saved game and explains the problem when the browser refuses the p
     reset.click();
     reset.click();
     expect(confirm).toHaveBeenCalledOnce();
-    await vi.waitFor(() => {
+    await eventually(() => {
       expect(panel.querySelector('.title-card p')?.textContent).toBe(TEXT.lockUnavailable);
     });
     expect(loadGame().money).toBe(9);

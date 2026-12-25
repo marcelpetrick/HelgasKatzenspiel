@@ -8,6 +8,8 @@ const unitTests = {
   include: ['tests/**/*.test.ts'],
   exclude: [...configDefaults.exclude, 'tests/browser/**'],
   environment: 'node' as const,
+  // Building the garden or starting a script takes about a second, but more than Vitest's five on a busy computer.
+  testTimeout: 30_000,
 };
 const coreThresholds = { statements: 95, branches: 99, functions: 95, lines: 99 };
 
@@ -42,6 +44,8 @@ export default defineConfig(({ mode }) => {
                 exclude: configDefaults.exclude,
                 include: ['tests/browser/**/*.test.ts'],
                 testTimeout: 45_000,
+                // Vitest's own second is too short on a busy computer.
+                expect: { poll: { timeout: 15_000 } },
                 browser: {
                   enabled: true,
                   headless: true,

@@ -6,6 +6,10 @@ import type { App } from '../../src/app';
 import { Game } from '../../src/core/game';
 import { clearSave, hasSave, saveGame } from '../../src/ui/save';
 import { TEXT } from '../../src/ui/text';
+import { eventually, START } from './patience';
+
+// No test starts it more than three times.
+vi.setConfig({ testTimeout: 3 * START });
 
 let frame: HTMLIFrameElement | undefined;
 
@@ -17,18 +21,15 @@ afterEach(async () => {
 });
 
 async function currentApp(previous?: App): Promise<App> {
-  return vi.waitFor(
-    () => {
-      const player: { __katzen?: { app: App } } | null | undefined = frame?.contentWindow;
-      const app = player?.__katzen?.app;
-      const error = frame?.contentDocument?.documentElement.dataset.bootstrapError;
-      expect(app !== undefined && app !== previous, error ?? 'The embedded game did not finish starting').toBe(true);
-      // These tests are about starting, not drawing, which would slow down loading the page again.
-      app!.engine.stopRenderLoop();
-      return app!;
-    },
-    { timeout: 25_000 },
-  );
+  return eventually(() => {
+    const player: { __katzen?: { app: App } } | null | undefined = frame?.contentWindow;
+    const app = player?.__katzen?.app;
+    const error = frame?.contentDocument?.documentElement.dataset.bootstrapError;
+    expect(app !== undefined && app !== previous, error ?? 'The embedded game did not finish starting').toBe(true);
+    // These tests are about starting, not drawing, which would slow down loading the page again.
+    app!.engine.stopRenderLoop();
+    return app!;
+  });
 }
 
 async function startFrame(): Promise<App> {
@@ -51,7 +52,7 @@ it('reloads a stale title screen with the new save, resumes play, and can reset 
 
   const fresh = await currentApp(stale);
   const player = frame!.contentWindow!;
-  await vi.waitFor(() => {
+  await eventually(() => {
     expect(player.document.querySelector('.title-screen')).toBeNull();
   });
   expect(fresh.game.money).toBe(12);
@@ -64,7 +65,7 @@ it('reloads a stale title screen with the new save, resumes play, and can reset 
   expect(restarted.game.money).toBe(0);
   expect(hasSave()).toBe(false);
   expect(frame!.contentDocument?.querySelector('.title-screen button')?.textContent).toBe(TEXT.start);
-}, 60_000);
+});
 
 it('allows Enter on the title and keeps action keys away from buttons and repeated events', async () => {
   const app = await startFrame();
@@ -78,7 +79,7 @@ it('allows Enter on the title and keeps action keys away from buttons and repeat
   targetKey(player, 'ArrowLeft');
   expect(player.document.querySelector('.title-screen')).not.toBeNull();
   targetKey(player, 'Enter');
-  await vi.waitFor(() => {
+  await eventually(() => {
     expect(player.document.querySelector('.title-screen')).toBeNull();
   });
   targetKey(player, 'KeyK');
@@ -90,7 +91,7 @@ it('allows Enter on the title and keeps action keys away from buttons and repeat
   targetKey(player, 'F2');
   targetKey(player, 'Escape');
   expect(app.school.isOpen).toBe(false);
-}, 50_000);
+});
 
 it('reloads a page restored from the back-forward cache before it can claim a play lock', async () => {
   const app = await startFrame();
@@ -109,7 +110,7 @@ it.each(['stage', 'ui'])('reports when the game page is missing %s', async (id) 
   frame.title = TEXT.title;
   frame.src = `/tests/browser/fixtures/game.html?omit=${id}`;
   document.body.append(frame);
-  await vi.waitFor(() => {
+  await eventually(() => {
     expect(frame?.contentDocument?.documentElement.dataset.bootstrapError).toContain('index.html is missing #stage or #ui');
   });
 });

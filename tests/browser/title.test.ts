@@ -7,6 +7,9 @@ import { App } from '../../src/app';
 import { Game } from '../../src/core/game';
 import { clearSave, saveGame } from '../../src/ui/save';
 import { TEXT } from '../../src/ui/text';
+import { eventually, START } from './patience';
+
+vi.setConfig({ testTimeout: START });
 
 function signal(): { promise: Promise<void>; resolve: () => void } {
   let resolve!: () => void;
@@ -52,7 +55,7 @@ it('keeps the saved game when a reset is cancelled, then waits for another playe
     release.resolve();
     await otherTab;
     await page.getByRole('button', { name: TEXT.tryAgain }).click();
-    await vi.waitFor(() => {
+    await eventually(() => {
       expect(panel.querySelector('.title-screen')).toBeNull();
     });
     expect(app.game.money).toBe(16);

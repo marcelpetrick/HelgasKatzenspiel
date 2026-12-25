@@ -7,6 +7,7 @@ import type { SoundName } from '../../src/audio';
 import type { GameEvent } from '../../src/core/game';
 import { BUILDINGS, groundY, SHELVES, SPOTS } from '../../src/core/world';
 import { TEXT } from '../../src/ui/text';
+import { eventually, START } from './patience';
 
 beforeAll(async () => {
   localStorage.clear();
@@ -17,11 +18,11 @@ beforeAll(async () => {
   // then have to wait for all of it, so the pictures are small.
   engine.setHardwareScalingLevel(8);
   await page.getByRole('button', { name: 'Los geht’s!' }).click();
-  await vi.waitFor(() => {
+  await eventually(() => {
     expect(document.querySelector('.title-screen')).toBeNull();
   });
   engine.stopRenderLoop();
-}, 45_000);
+}, START);
 
 afterAll(() => {
   window.dispatchEvent(new Event('pagehide'));
