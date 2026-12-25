@@ -78,6 +78,8 @@ Kampf, kein Krieg.
 - Atomare Commits, Versionsnummer steigt mit jedem Commit.
 - `localPipeline.sh`: Lint, Formatierung, Typprüfung, Tests (≥ 99 % Abdeckung), Build, E2E im Browser —
   damit das Spiel nicht abstürzt. GitHub Actions spiegeln die Pipeline.
+- Mutationstests ≥ 80 % für ganz `src/` (auf GitHub, `mutation.yml`): Sie prüfen, ob die Tests Fehler
+  wirklich bemerken.
 
 ## Umsetzungsplan
 
