@@ -38,7 +38,8 @@ export default defineConfig(({ mode }) => {
         ? [
             { test: { name: 'unit', ...unitTests } },
             {
-              optimizeDeps: { entries: ['src/main.ts', 'tests/browser/**/*.test.ts'] },
+              // Bundled anew for every run: a bundle from before a new import would make Vite reload a running test.
+              optimizeDeps: { entries: ['src/main.ts', 'tests/browser/**/*.test.ts'], force: true },
               test: {
                 name: 'browser',
                 fileParallelism: false,
