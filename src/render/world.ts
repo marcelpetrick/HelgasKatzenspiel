@@ -62,77 +62,84 @@ export class World {
   ) {
     const scene = new Scene(engine);
     this.scene = scene;
-    scene.fogMode = Scene.FOGMODE_EXP2;
-    scene.fogDensity = 0.006;
-    scene.fogColor = Color3.FromHexString('#cfe6f7');
-    scene.clearColor = new Color4(0.8, 0.9, 0.97, 1);
+    // Nothing is drawn before the world is complete. Until then every setting of the post effects
+    // would go through all materials and all meshes to mark them as changed. Afterwards all are marked once.
+    scene.blockMaterialDirtyMechanism = true;
+    try {
+      scene.fogMode = Scene.FOGMODE_EXP2;
+      scene.fogDensity = 0.006;
+      scene.fogColor = Color3.FromHexString('#cfe6f7');
+      scene.clearColor = new Color4(0.8, 0.9, 0.97, 1);
 
-    const g = game.girl;
-    this.focus = new Vector3(g.x, g.y + 2.5, 0);
-    this.camera = new FreeCamera('camera', new Vector3(g.x, g.y + 5, -20), scene);
-    this.camera.fov = 0.72;
-    this.camera.minZ = 0.3;
-    this.camera.maxZ = 2500;
-    this.camera.inputs.clear();
+      const g = game.girl;
+      this.focus = new Vector3(g.x, g.y + 2.5, 0);
+      this.camera = new FreeCamera('camera', new Vector3(g.x, g.y + 5, -20), scene);
+      this.camera.fov = 0.72;
+      this.camera.minZ = 0.3;
+      this.camera.maxZ = 2500;
+      this.camera.inputs.clear();
 
-    const hemi = (this.hemi = new HemisphericLight('ambient', new Vector3(0.2, 1, -0.4), scene));
-    hemi.diffuse = Color3.FromHexString('#fff6ec');
-    hemi.groundColor = Color3.FromHexString('#7d8fb0');
-    hemi.intensity = 0.75;
-    hemi.specular = Color3.Black();
+      const hemi = (this.hemi = new HemisphericLight('ambient', new Vector3(0.2, 1, -0.4), scene));
+      hemi.diffuse = Color3.FromHexString('#fff6ec');
+      hemi.groundColor = Color3.FromHexString('#7d8fb0');
+      hemi.intensity = 0.75;
+      hemi.specular = Color3.Black();
 
-    // The sun's shadow box follows the girl, so garden and house both get crisp shadows.
-    this.sun = new DirectionalLight('sun', SUN_DIR, scene);
-    this.sun.diffuse = Color3.FromHexString('#fff1d6');
-    this.sun.intensity = 1.6;
-    this.sun.autoUpdateExtends = false;
-    this.sun.shadowFrustumSize = 60;
-    this.sun.shadowMinZ = 1;
-    this.sun.shadowMaxZ = 160;
-    const shadows = new ShadowGenerator(2048, this.sun);
-    shadows.usePercentageCloserFiltering = true;
-    shadows.filteringQuality = ShadowGenerator.QUALITY_MEDIUM;
-    shadows.darkness = 0.35;
-    shadows.normalBias = 0.02;
-    this.addCaster = (m: Mesh) => {
-      shadows.addShadowCaster(m, false);
-    };
+      // The sun's shadow box follows the girl, so garden and house both get crisp shadows.
+      this.sun = new DirectionalLight('sun', SUN_DIR, scene);
+      this.sun.diffuse = Color3.FromHexString('#fff1d6');
+      this.sun.intensity = 1.6;
+      this.sun.autoUpdateExtends = false;
+      this.sun.shadowFrustumSize = 60;
+      this.sun.shadowMinZ = 1;
+      this.sun.shadowMaxZ = 160;
+      const shadows = new ShadowGenerator(2048, this.sun);
+      shadows.usePercentageCloserFiltering = true;
+      shadows.filteringQuality = ShadowGenerator.QUALITY_MEDIUM;
+      shadows.darkness = 0.35;
+      shadows.normalBias = 0.02;
+      this.addCaster = (m: Mesh) => {
+        shadows.addShadowCaster(m, false);
+      };
 
-    const glow = new GlowLayer('glow', scene, { blurKernelSize: 32, mainTextureRatio: 0.5 });
-    glow.intensity = 0.7;
+      const glow = new GlowLayer('glow', scene, { blurKernelSize: 32, mainTextureRatio: 0.5 });
+      glow.intensity = 0.7;
 
-    this.tickLandscape = buildLandscape(scene, this.addCaster);
-    buildHouse(scene, this.addCaster);
-    buildShop(scene, this.addCaster);
-    buildSchool(scene, this.addCaster);
-    this.interior = buildInterior(scene, this.addCaster);
-    this.shopInterior = buildShopInterior(scene, this.addCaster);
-    this.girl = new GirlView(scene, girlLook(game.wardrobe), this.addCaster);
-    this.girlKey = JSON.stringify(girlLook(game.wardrobe));
-    this.effects = new Effects(scene, glow);
-    this.syncCats();
-    for (const coin of game.coins) this.effects.addCoin(coin.id, coin.x, coin.y, coin.z);
-    // The start-up coins were reported as events too; the scene already shows them.
-    game.drainEvents();
+      this.tickLandscape = buildLandscape(scene, this.addCaster);
+      buildHouse(scene, this.addCaster);
+      buildShop(scene, this.addCaster);
+      buildSchool(scene, this.addCaster);
+      this.interior = buildInterior(scene, this.addCaster);
+      this.shopInterior = buildShopInterior(scene, this.addCaster);
+      this.girl = new GirlView(scene, girlLook(game.wardrobe), this.addCaster);
+      this.girlKey = JSON.stringify(girlLook(game.wardrobe));
+      this.effects = new Effects(scene, glow);
+      this.syncCats();
+      for (const coin of game.coins) this.effects.addCoin(coin.id, coin.x, coin.y, coin.z);
+      // The start-up coins were reported as events too; the scene already shows them.
+      game.drainEvents();
 
-    this.props = new Props(scene, this.addCaster);
+      this.props = new Props(scene, this.addCaster);
 
-    // The same look as Allium Assault: ACES tone mapping, a little bloom and a soft vignette.
-    const pipeline = (this.pipeline = new DefaultRenderingPipeline('post', true, scene, [this.camera]));
-    pipeline.fxaaEnabled = true;
-    pipeline.bloomEnabled = true;
-    pipeline.bloomThreshold = 0.8;
-    pipeline.bloomWeight = 0.3;
-    pipeline.bloomKernel = 64;
-    pipeline.bloomScale = 0.5;
-    pipeline.imageProcessingEnabled = true;
-    pipeline.imageProcessing.toneMappingEnabled = true;
-    pipeline.imageProcessing.toneMappingType = ImageProcessingConfiguration.TONEMAPPING_ACES;
-    pipeline.imageProcessing.exposure = 1.0;
-    pipeline.imageProcessing.contrast = 1.12;
-    pipeline.imageProcessing.vignetteEnabled = true;
-    pipeline.imageProcessing.vignetteWeight = 1.4;
-    pipeline.imageProcessing.vignetteColor = new Color4(0, 0, 0, 0);
+      // The same look as Allium Assault: ACES tone mapping, a little bloom and a soft vignette.
+      const pipeline = (this.pipeline = new DefaultRenderingPipeline('post', true, scene, [this.camera]));
+      pipeline.fxaaEnabled = true;
+      pipeline.bloomEnabled = true;
+      pipeline.bloomThreshold = 0.8;
+      pipeline.bloomWeight = 0.3;
+      pipeline.bloomKernel = 64;
+      pipeline.bloomScale = 0.5;
+      pipeline.imageProcessingEnabled = true;
+      pipeline.imageProcessing.toneMappingEnabled = true;
+      pipeline.imageProcessing.toneMappingType = ImageProcessingConfiguration.TONEMAPPING_ACES;
+      pipeline.imageProcessing.exposure = 1.0;
+      pipeline.imageProcessing.contrast = 1.12;
+      pipeline.imageProcessing.vignetteEnabled = true;
+      pipeline.imageProcessing.vignetteWeight = 1.4;
+      pipeline.imageProcessing.vignetteColor = new Color4(0, 0, 0, 0);
+    } finally {
+      scene.blockMaterialDirtyMechanism = false;
+    }
     this.snapCamera();
   }
 

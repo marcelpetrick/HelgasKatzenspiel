@@ -3,8 +3,9 @@
 
 /** The whole scene: light, camera, and how it follows the game. Landscape and buildings have their own tests; here they are one box each. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { Material } from '@babylonjs/core/Materials/material';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
-import type { Scene } from '@babylonjs/core/scene';
+import { Scene } from '@babylonjs/core/scene';
 import type { InstancedMesh } from '@babylonjs/core/Meshes/instancedMesh';
 import type { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
 import type { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
@@ -15,6 +16,7 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { short } from '../support/canvas';
 import { all, only, xyz } from '../support/stage';
 import { Game, type GameEvent } from '../../src/core/game';
+import * as shop from '../../src/render/shopBuilding';
 import { World } from '../../src/render/world';
 
 /** What the game told the buildings: one line per call. */
@@ -172,6 +174,45 @@ describe('the scene', () => {
     const render = vi.spyOn(world.scene, 'render');
     world.render();
     expect(render).toHaveBeenCalledOnce();
+  });
+});
+
+describe('building the scene', () => {
+  /** Notes the number of every material that goes through all meshes to mark them as changed; that is what makes loading slow. */
+  function walks(): number[] {
+    const walked: number[] = [];
+    const proto = Material.prototype as unknown as { _markAllSubMeshesAsDirty: (this: Material, mark: unknown) => void };
+    const original = proto._markAllSubMeshesAsDirty;
+    vi.spyOn(proto, '_markAllSubMeshesAsDirty').mockImplementation(function (this: Material, mark) {
+      if (!this.getScene().blockMaterialDirtyMechanism) walked.push(this.uniqueId);
+      original.call(this, mark);
+    });
+    return walked;
+  }
+
+  it('marks every material exactly once, at the end, and draws nothing before', () => {
+    const walked = walks();
+    const drawn = vi.spyOn(Scene.prototype, 'render');
+    const { scene } = new World(new NullEngine(), new Game());
+    expect(walked.length).toBeGreaterThan(50);
+    expect(walked).toEqual(scene.materials.map((m) => m.uniqueId));
+    expect(drawn).not.toHaveBeenCalled();
+    // From then on a change is noticed again.
+    walked.length = 0;
+    scene.materials[3].markAsDirty(Material.MiscDirtyFlag);
+    expect(walked).toEqual([scene.materials[3].uniqueId]);
+    scene.getEngine().dispose();
+  });
+
+  it('lets materials change again even when a part of the world cannot be built', () => {
+    vi.spyOn(shop, 'buildShop').mockImplementation(() => {
+      throw new Error('no shop');
+    });
+    const engine = new NullEngine();
+    expect(() => new World(engine, new Game())).toThrow('no shop');
+    expect(engine.scenes).toHaveLength(1);
+    expect(engine.scenes[0].blockMaterialDirtyMechanism).toBe(false);
+    engine.dispose();
   });
 });
 
