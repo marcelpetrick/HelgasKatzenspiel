@@ -19,6 +19,8 @@ export default mergeConfig(
     test: {
       testTimeout: LIMIT,
       hookTimeout: LIMIT,
+      // On GitHub Vitest adds a reporter that shows every noticed change as an error of the run, unless one is named.
+      reporters: ['default'],
       // They test the scripts of this repository, not the game in src/.
       exclude: ['tests/scripts/**'],
     },

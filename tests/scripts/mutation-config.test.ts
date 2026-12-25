@@ -17,6 +17,11 @@ describe('a mutation run', () => {
     expect(vitest.test.hookTimeout).toBeGreaterThanOrEqual(4 * stryker.timeoutMS);
   });
 
+  it('does not report noticed changes as errors of the run on GitHub', async () => {
+    const { default: vitest } = (await import(resolve('vitest.mutation.config.ts'))) as Config;
+    expect(vitest.test.reporters).toEqual(['default']);
+  });
+
   it('uses only the tests that run in Node', async () => {
     const { default: vitest } = (await import(resolve('vitest.mutation.config.ts'))) as Config;
     expect(vitest.test.projects).toBeUndefined();
