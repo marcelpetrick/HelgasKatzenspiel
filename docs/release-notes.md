@@ -8,9 +8,11 @@ fliegt, geht zur Schule, verdient Münzen, kauft im Katzenladen ein und schmück
 
 ## Neu in dieser Version
 
-- **Plus bis 120** übt das Addieren von zwei Zahlen mit Ergebnissen zwischen 101 und 120.
-- **Kleines Einmaleins** übt Malaufgaben von 1 × 1 bis 10 × 10.
-- Beide Übungsarten haben fünf Aufgaben. Für eine Eins gibt es 30 Münzen.
+- Das Spiel sieht aus wie vorher und spielt sich wie vorher. Gespeicherte Spielstände gehen weiter.
+- Unter der Haube ist aufgeräumt: Die 3D-Technik Babylon.js und die Werkzeuge sind auf dem neuesten
+  passenden Stand.
+- Mehr Prüfungen passen darauf auf, dass nichts kaputtgeht, zum Beispiel der Spielstand, wenn der
+  Browser das Spiel nicht starten lässt.
 
 ## Was drin ist
 
