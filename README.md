@@ -197,7 +197,8 @@ published by the Pages workflow.
 a test notices each change. This takes long, so it is not part of the local pipeline. On every push to
 `main`, [`mutation.yml`](.github/workflows/mutation.yml) runs the parts listed in
 [`scripts/mutation-shards.mjs`](scripts/mutation-shards.mjs) and
-[`scripts/mutation-gate.mjs`](scripts/mutation-gate.mjs) adds up their raw counts. The score is the share of
+[`scripts/mutation-gate.mjs`](scripts/mutation-gate.mjs) adds up their raw counts. Only the tests that run in
+Node are used for this: a browser would be far too slow for thousands of changes. The score is the share of
 killed changes among all changes, and the workflow fails when it is below 80% or when a part has no result.
 Only a failed test kills a change: changes that ran into a time limit, crashed, did not compile or were
 ignored lower the score and are listed one by one.

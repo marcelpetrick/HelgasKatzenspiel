@@ -71,7 +71,8 @@ explizit importieren.
 - Zeilen- und Zweigabdeckung ≥ 99 %, für `src/core` allein und für ganz `src/` (`npm run coverage:check`,
   auf GitHub Pflicht); neue Regeln gehören nach `src/core` und bekommen Tests.
 - Mutationstests ≥ 80 % für ganz `src/` (`mutation.yml`, bei jedem Push auf `main`). Neue Dateien in `src/`
-  in `scripts/mutation-shards.mjs` eintragen.
+  in `scripts/mutation-shards.mjs` eintragen. Es zählen nur die Tests, die in Node laufen; neue Szenen, Menüs
+  und Tasten brauchen also auch dort einen Test, der die genauen Werte prüft.
 - Neue Dateien bekommen den SPDX-Header (GPL-3.0-or-later, Marcel Petrick).
 - Pushen nach `main` ist erlaubt, wenn die Pipeline grün ist. Releases entstehen über Tags `vX.Y.Z`
   (Workflow `release.yml`), aber erst, wenn der Mutation-Lauf für genau diesen Commit grün ist; sonst

@@ -11,11 +11,10 @@ if (!shard) throw new Error(`Set MUTATION_SHARD to one of: ${Object.keys(SHARDS)
 export default {
   testRunner: 'vitest',
   plugins: ['@stryker-mutator/vitest-runner'],
-  vitest: { configFile: shard.browser ? 'vitest.mutation.config.ts' : 'vite.config.ts', related: false },
+  vitest: { configFile: 'vitest.mutation.config.ts', related: false },
   mutate: shard.files,
   coverageAnalysis: 'perTest',
-  // Each browser runner drives its own Chromium with software WebGL, so two fill a CI runner.
-  concurrency: shard.browser ? 2 : 4,
+  concurrency: 4,
   timeoutMS: 30_000,
   dryRunTimeoutMinutes: 15,
   ignorePatterns: ['coverage', 'dist', 'docs', 'e2e', 'playwright-report', 'reports', 'test-results', '.vitest'],
