@@ -1,6 +1,6 @@
 {
   "name": "helgas-katzenspiel",
-  "version": "0.19.13",
+  "version": "0.19.14",
   "description": "Ein niedliches Katzenspiel für den Browser: Ein Mädchen streichelt und versorgt ganz viele Katzen.",
   "private": true,
   "type": "module",
@@ -36,6 +36,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "globals": "17.15.1",
+    "happy-dom": "21.0.4",
     "markdownlint-cli2": "0.25.0",
     "prettier": "3.10.3",
     "stylelint": "18.3.0",

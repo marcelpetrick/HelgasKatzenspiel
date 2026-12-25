@@ -1,0 +1,32 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`keeps invisible models of everything that can fly around, and only bright things glow 1`] = `
+[
+  "heart at 0 0 0, box -0.471 -0.412 0 to 0.471 0.439 0, 49 corners, heartMat, invisible",
+  "star0 at 0 0 0, box -0.476 -0.405 0 to 0.476 0.5 0, 11 corners, starMat0, invisible",
+  "star1 at 0 0 0, box -0.476 -0.405 0 to 0.476 0.5 0, 11 corners, starMat1, invisible",
+  "star2 at 0 0 0, box -0.476 -0.405 0 to 0.476 0.5 0, 11 corners, starMat2, invisible",
+  "star3 at 0 0 0, box -0.476 -0.405 0 to 0.476 0.5 0, 11 corners, starMat3, invisible",
+  "star4 at 0 0 0, box -0.476 -0.405 0 to 0.476 0.5 0, 11 corners, starMat4, invisible",
+  "coin at 0 0 0, box -0.31 -0.05 -0.31 to 0.31 0.05 0.31, 118 corners, goldMat, invisible",
+  "dish_merged at 0 0.1 0, box -0.35 -0.1 -0.35 to 0.35 0.175 0.35, 427 corners, dish_merged, invisible",
+  "fishBody_merged at 0 0 0, box -0.325 -0.13 -0.07 to 0.2 0.13 0.07, 343 corners, fishMat, invisible",
+  "dust at 0 0 0, box -0.5 -0.5 -0.5 to 0.5 0.5 0.5, 231 corners, dustMat, invisible",
+]
+`;
+
+exports[`keeps invisible models of everything that can fly around, and only bright things glow 2`] = `
+[
+  "heartMat: #ffffff, glow #ff4f8b, shine #ffffff 64, both sides, unlit",
+  "starMat0: #ffffff, glow #ffe066, shine #ffffff 64, both sides, unlit",
+  "starMat1: #ffffff, glow #ff9fd8, shine #ffffff 64, both sides, unlit",
+  "starMat2: #ffffff, glow #9fe8ff, shine #ffffff 64, both sides, unlit",
+  "starMat3: #ffffff, glow #c7a6ff, shine #ffffff 64, both sides, unlit",
+  "starMat4: #ffffff, glow #ffffff, shine #ffffff 64, both sides, unlit",
+  "goldMat: #ffc83d, glow #594615, shine #e6e6e6 64",
+  "dishMat: #ff7eb6, glow #1a0d12, shine #666666 32",
+  "kibbleMat: #a0632f, glow #080502, shine #1a1a1a 32",
+  "fishMat: #5ab4ff, glow #122433, shine #999999 32",
+  "dustMat: #e8e4ee, glow #747277, shine #000000 32",
+]
+`;

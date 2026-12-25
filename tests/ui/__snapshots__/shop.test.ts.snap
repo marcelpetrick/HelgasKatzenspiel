@@ -1,0 +1,135 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the shop window > is closed at first and shows the money and four pages when open 1`] = `
+[
+  "div.shop.open",
+  "  div.shop-card",
+  "    div.shop-head",
+  "      h2 "🛍️ Katzenladen"",
+  "      div.shop-money "🪙 5 Münzen"",
+  "      button.shop-close "Schließen (Esc)" [type: button]",
+  "    div.shop-tabs",
+  "      button.shop-tab.active "👗 Kleidung" [type: button]",
+  "      button.shop-tab "🐱 Für Katzen" [type: button]",
+  "      button.shop-tab "🍅 Küche" [type: button]",
+  "      button.shop-tab "🏠 Deko" [type: button]",
+  "    div.shop-body",
+  "    div.shop-toast",
+]
+`;
+
+exports[`the shop window > sells on the page cats 1`] = `
+[
+  "shop-item | 🥫 | Katzenfutter | Drei Portionen mit je drei Herzen | Im Schrank: 0 | 🪙 2 | [Kaufen]",
+  "shop-item | 🐟 | Leckerli | Ein Fischleckerli: zwei Herzen | Im Schrank: 0 | 🪙 1 | [Kaufen]",
+  "shop-item | 🥛 | Katzenmilch | Zwei Portionen mit je zwei Herzen | Im Schrank: 0 | 🪙 1 | [Kaufen]",
+  "shop-item | 🧶 | Wollknäuel | Werfen, und die Katzen rennen hinterher | 🪙 5 | [Kaufen]",
+  "shop-item | ⚽ | Glöckchenball | Hüpft weit und klingelt | 🪙 3 | [Kaufen]",
+  "shop-item | 🐭 | Spielzeugmaus | Flitzt vor den Katzen davon | 🪙 4 | [Kaufen]",
+  "shop-item | 🪶 | Federwedel | Taste 5: wedeln, die Katzen springen danach | 🪙 4 | [Kaufen]",
+  "shop-item poor | 🎒 | Rucksack | Taste R: bis zu 3 Katzen einpacken | 🪙 10 | [Kaufen]",
+  "shop-item poor | 🐈 | Neue Katze | Eine neue Katze zieht bei dir ein | 🪙 100 | [Kaufen]",
+  "P Tipp: 1 stellt einen Napf mit Futter hin, 4 einen Napf mit Milch — die Katzen kommen angerannt! 2 gibt der Katze neben dir ein Leckerli. 3 wirft ein Spielzeug, 5 wedelt mit dem Federwedel, R steckt die Katze auf deinem Arm in den Rucksack.",
+]
+`;
+
+exports[`the shop window > sells on the page clothes 1`] = `
+[
+  "H3 Oberteile",
+  "shop-item worn | shop-icon swatch #ff7eb6 | Rosa Shirt | gratis | [Angezogen ✓] (disabled)",
+  "shop-item | shop-icon swatch #6ec6ff | Himmelblaues Shirt | 🪙 3 | [Kaufen]",
+  "shop-item | shop-icon swatch #6fe0b5 | Minz-Shirt | 🪙 3 | [Kaufen]",
+  "shop-item | shop-icon swatch #ffd24d | Sonnengelbes Shirt | 🪙 4 | [Kaufen]",
+  "shop-item | shop-icon swatch #9b6bff | Lila Pulli | 🪙 5 | [Kaufen]",
+  "shop-item | shop-icon swatch #f7f4f0 | Weiße Bluse | 🪙 5 | [Kaufen]",
+  "H3 Röcke und Hosen",
+  "shop-item worn | shop-icon swatch #b388ff | Fliederrock | gratis | [Angezogen ✓] (disabled)",
+  "shop-item | shop-icon swatch #ff9fc6 | Rosa Rock | 🪙 3 | [Kaufen]",
+  "shop-item | shop-icon swatch #3fd0d4 | Türkiser Rock | 🪙 4 | [Kaufen]",
+  "shop-item | shop-icon swatch #ff5a6e | Roter Rock | 🪙 4 | [Kaufen]",
+  "shop-item poor | shop-icon swatch #4a78c2 | Jeansrock | 🪙 6 | [Kaufen]",
+  "shop-item | shop-icon swatch #3f6fb8 | Jeanshose | 🪙 5 | [Kaufen]",
+  "shop-item | shop-icon swatch #ff9fc6 | Rosa Leggings | 🪙 4 | [Kaufen]",
+  "shop-item poor | shop-icon swatch #5cc98a | Grüne Latzhose | 🪙 6 | [Kaufen]",
+  "H3 Haarschmuck",
+  "shop-item worn | shop-icon swatch #ff9fc6 | Rosa Katzenohren | gratis | [Angezogen ✓] (disabled)",
+  "shop-item poor | shop-icon swatch #ffc83d | Goldene Katzenohren | 🪙 6 | [Kaufen]",
+  "shop-item | shop-icon swatch #ffffff | Weiße Katzenohren | 🪙 4 | [Kaufen]",
+  "shop-item | shop-icon swatch #2e2833 | Schwarze Katzenohren | 🪙 4 | [Kaufen]",
+  "shop-item | shop-icon swatch #b388ff | Lila Katzenohren | 🪙 4 | [Kaufen]",
+  "shop-item | shop-icon swatch #ff4d5e | Roter Haarreif | 🪙 2 | [Kaufen]",
+  "shop-item | shop-icon swatch #2fd3cf | Türkiser Haarreif | 🪙 2 | [Kaufen]",
+  "shop-item | shop-icon swatch #ff9fc6 | Blumen-Haarreif | 🪙 5 | [Kaufen]",
+  "shop-item | shop-icon swatch #ff7eb6 | Rosa Schleife | 🪙 3 | [Kaufen]",
+  "shop-item | shop-icon swatch #ff4d5e | Rote Schleife | 🪙 3 | [Kaufen]",
+  "shop-item | shop-icon swatch #4aa3ff | Blaue Schleife | 🪙 3 | [Kaufen]",
+  "shop-item | shop-icon swatch #ffd23f | Sternchen-Spange | 🪙 2 | [Kaufen]",
+  "shop-item | shop-icon swatch #ff5c8a | Herzchen-Spange | 🪙 2 | [Kaufen]",
+  "H3 Schuhe",
+  "shop-item worn | shop-icon swatch #e0567a | Pinke Schuhe | gratis | [Angezogen ✓] (disabled)",
+  "shop-item | shop-icon swatch #f4f4f4 | Weiße Turnschuhe | 🪙 3 | [Kaufen]",
+  "shop-item | shop-icon swatch #3f7bd9 | Blaue Schuhe | 🪙 3 | [Kaufen]",
+  "shop-item poor | shop-icon swatch #ffc83d | Goldene Schuhe | 🪙 7 | [Kaufen]",
+  "H3 Ohrringe",
+  "shop-item worn | shop-icon swatch #ffffff | Keine Ohrringe | gratis | [Angezogen ✓] (disabled)",
+  "shop-item | shop-icon swatch #fff8f0 | Perlenohrringe | 🪙 3 | [Kaufen]",
+  "shop-item | shop-icon swatch #ff5c8a | Herzchen-Ohrringe | 🪙 4 | [Kaufen]",
+  "shop-item | shop-icon swatch #ffd23f | Sternchen-Ohrringe | 🪙 4 | [Kaufen]",
+  "H3 Nagellack",
+  "shop-item worn | shop-icon swatch #ffffff | Ohne Nagellack | gratis | [Angezogen ✓] (disabled)",
+  "shop-item | shop-icon swatch #ff7eb6 | Rosa Nagellack | 🪙 2 | [Kaufen]",
+  "shop-item | shop-icon swatch #e8283f | Roter Nagellack | 🪙 2 | [Kaufen]",
+  "shop-item | shop-icon swatch #9b6bff | Lila Nagellack | 🪙 2 | [Kaufen]",
+  "shop-item | shop-icon swatch #2fd3cf | Türkiser Nagellack | 🪙 2 | [Kaufen]",
+  "shop-item | shop-icon swatch #ffc83d | Glitzer-Goldlack | 🪙 4 | [Kaufen]",
+  "H3 Rucksack",
+  "shop-item poor | 🎒 | Rucksack | Taste R: bis zu 3 Katzen einpacken | 🪙 10 | [Kaufen]",
+]
+`;
+
+exports[`the shop window > sells on the page deco 1`] = `
+[
+  "shop-item poor | 🌳 | Kratzbaum | Zum Klettern und Kratzen, im Flur | 🪙 12 | [Kaufen]",
+  "shop-item | 🛋️ | Kuschelkissen | Weiche Kissen im Flur | 🪙 4 | [Kaufen]",
+  "shop-item poor | 🌷 | Blumentöpfe | Bunte Blumen für die Küche | 🪙 6 | [Kaufen]",
+  "shop-item | 🖼️ | Katzenbild | Ein Bild mit Katze fürs Schlafzimmer | 🪙 5 | [Kaufen]",
+  "shop-item poor | 💗 | Herzteppich | Ein Herzteppich fürs Bad | 🪙 6 | [Kaufen]",
+  "shop-item poor | ✨ | Lichterkette | Leuchtet im ganzen Haus | 🪙 8 | [Kaufen]",
+  "P Deko macht das Haus gemütlich. Je schöner das Haus, desto schneller tauchen Münzen in den Schränken auf!",
+]
+`;
+
+exports[`the shop window > sells on the page kitchen 1`] = `
+[
+  "shop-item poor | 🍳 | Bratpfanne | Für Spiegelei und Omelett | 🪙 6 | [Kaufen]",
+  "shop-item poor | 🍲 | Kochtopf | Für Suppe | 🪙 6 | [Kaufen]",
+  "shop-item | 🍴 | Besteck | Messer, Gabel, Löffel zum Essen | 🪙 4 | [Kaufen]",
+  "shop-item | 🍅 | Tomate | Rot und saftig | Im Schrank: 0 | 🪙 1 | [Kaufen]",
+  "shop-item | 🥬 | Lauch | Für Suppe und Omelett | Im Schrank: 0 | 🪙 1 | [Kaufen]",
+  "shop-item | 🥚 | Ei | Für Spiegelei und Omelett | Im Schrank: 0 | 🪙 1 | [Kaufen]",
+  "shop-item | 🍞 | Brot | Frisch vom Bäcker | Im Schrank: 0 | 🪙 1 | [Kaufen]",
+  "shop-item | 🧀 | Käse | Mit Löchern | Im Schrank: 0 | 🪙 2 | [Kaufen]",
+  "shop-item | 🍎 | Apfel | Knackig | Im Schrank: 0 | 🪙 1 | [Kaufen]",
+  "shop-item | 🥛 | Milch | Für Kakao | Im Schrank: 0 | 🪙 1 | [Kaufen]",
+  "shop-item | 🍫 | Kakaopulver | Für Kakao | Im Schrank: 0 | 🪙 2 | [Kaufen]",
+  "shop-item | 🍊 | Orange | Für Orangensaft | Im Schrank: 0 | 🪙 1 | [Kaufen]",
+  "P In der Küche am Herd kannst du kochen: Spiegelei, Omelett, Lauchsuppe, Tomatensalat, Käsebrot und Apfelschnitze — und zum Trinken Kakao und Orangensaft. Danach am Tisch essen und trinken!",
+]
+`;
+
+exports[`the wardrobe at home > shows only her own clothes, also when she last looked at something else 1`] = `
+[
+  "H3 Oberteile",
+  "shop-item worn | shop-icon swatch #ff7eb6 | Rosa Shirt | gratis | [Angezogen ✓] (disabled)",
+  "H3 Röcke und Hosen",
+  "shop-item worn | shop-icon swatch #b388ff | Fliederrock | gratis | [Angezogen ✓] (disabled)",
+  "H3 Haarschmuck",
+  "shop-item worn | shop-icon swatch #ff9fc6 | Rosa Katzenohren | gratis | [Angezogen ✓] (disabled)",
+  "H3 Schuhe",
+  "shop-item worn | shop-icon swatch #e0567a | Pinke Schuhe | gratis | [Angezogen ✓] (disabled)",
+  "H3 Ohrringe",
+  "shop-item worn | shop-icon swatch #ffffff | Keine Ohrringe | gratis | [Angezogen ✓] (disabled)",
+  "H3 Nagellack",
+  "shop-item worn | shop-icon swatch #ffffff | Ohne Nagellack | gratis | [Angezogen ✓] (disabled)",
+]
+`;

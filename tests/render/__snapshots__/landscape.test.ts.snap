@@ -1,0 +1,356 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 1`] = `
+[
+  "sky at 0 0 0, box -600 -600 -600 to 600 600 600, 1431 corners, skyMat",
+  "grass at 0 0 0, box -60 -2.001 -4 to 640 3.996 12, 12609 corners, grassMat, shaded",
+  "soil at 0 0 0, box -60 -12.117 -4.4 to 640 2.01 -4, 2802 corners, soilMat",
+  "hillNear at 0 0 0, box -160 -4 20 to 740 2.381 32, 1353 corners, hillNearMat",
+  "hillFar at 0 0 0, box -160 -4 70 to 740 6.973 90, 1353 corners, hillFarMat",
+  "mountains at 0 0 0, box -160 0.089 140 to 740 28.604 180, 1353 corners, mountainsMat",
+  "lake at 200 -0.6 45, box -600 0 -30 to 600 0 30, 4 corners, lakeMat",
+  "trunk at 0 0 0, box -0.175 -0.6 -0.175 to 0.175 0.6 0.175, 38 corners, trunkMat, invisible",
+  "crown at 0 0 0, box -1.1 -1.8 -1.046 to 1.1 1.8 1.046, 46 corners, crownMat, invisible",
+  "crown2 at 0 0 0, box -0.8 -1.3 -0.761 to 0.8 1.3 0.761, 46 corners, crownMat, invisible",
+  "sea at 948 -0.35 150, box -400 0 -350 to 400 0 350, 4 corners, seaMat",
+  "foam at 549.5 -0.3 150, box -1.5 0 -350 to 1.5 0 350, 4 corners, foamMat",
+  "sunshade at 512 -0.036 3.2",
+  "  pole at 0 1.6 0, box -0.04 -1.6 -0.04 to 0.04 1.6 0.04, 102 corners, poleMat",
+  "  shadeSlice at 0 3.2 0, box 0 -0.3 -1.202 to 1.7 0.3 0, 102 corners, shade0, casts",
+  "  shadeSlice at 0 3.2 0, turned 0 0.785 0, box 0 -0.3 -1.202 to 1.7 0.3 0, 102 corners, shade1, casts",
+  "  shadeSlice at 0 3.2 0, turned 0 1.571 0, box 0 -0.3 -1.202 to 1.7 0.3 0, 102 corners, shade2, casts",
+  "  shadeSlice at 0 3.2 0, turned 0 2.356 0, box 0 -0.3 -1.202 to 1.7 0.3 0, 102 corners, shade3, casts",
+  "  shadeSlice at 0 3.2 0, turned 0 3.142 0, box 0 -0.3 -1.202 to 1.7 0.3 0, 102 corners, shade4, casts",
+  "  shadeSlice at 0 3.2 0, turned 0 3.927 0, box 0 -0.3 -1.202 to 1.7 0.3 0, 102 corners, shade5, casts",
+  "  shadeSlice at 0 3.2 0, turned 0 4.712 0, box 0 -0.3 -1.202 to 1.7 0.3 0, 102 corners, shade6, casts",
+  "  shadeSlice at 0 3.2 0, turned 0 5.498 0, box 0 -0.3 -1.202 to 1.7 0.3 0, 102 corners, shade7, casts",
+  "towel at 513.2 -0.026 2.4, turned 0 0.2 0, box -1.3 -0.015 -0.65 to 1.3 0.015 0.65, 24 corners, towelMat",
+  "9 x starfish, turned 1.571 0 0, scaled 0.6 0.6 0.6, box -0.476 -0.405 0 to 0.476 0.5 0, 11 corners, starfishMat, around 508.612 0.021 1.82, spread 19.483 0.156 2.032, first 498.823 0.099 1.308, last 535.821 -0.197 -1.389",
+  "8 x shell, box -0.15 0 -0.15 to 0.15 0.15 0.15, 231 corners, shellMat, around 501.485 0.048 -0.351, spread 15.53 0.124 2.98, first 507.034 0.004 -2.768, last 482.61 0.199 -1.729",
+  "flower0 at 0 0 0, box -0.11 -0.11 -0.11 to 0.11 0.11 0.11, 153 corners, flowerMat0, invisible",
+  "flower1 at 0 0 0, box -0.11 -0.11 -0.11 to 0.11 0.11 0.11, 153 corners, flowerMat1, invisible",
+  "flower2 at 0 0 0, box -0.11 -0.11 -0.11 to 0.11 0.11 0.11, 153 corners, flowerMat2, invisible",
+  "flower3 at 0 0 0, box -0.11 -0.11 -0.11 to 0.11 0.11 0.11, 153 corners, flowerMat3, invisible",
+  "flower4 at 0 0 0, box -0.11 -0.11 -0.11 to 0.11 0.11 0.11, 153 corners, flowerMat4, invisible",
+  "409 x f, copy of flower2, flowerMat2, around 200.419 0.19 1.426, spread 151.003 1.001 2.844, first 339.937 1.053 1.645, last 96.435 1.327 -2.531",
+  "425 x f, copy of flower1, flowerMat1, around 197.552 0.191 1.114, spread 151.4 0.937 2.951, first 368.809 -1.046 2.097, last 13.405 0.816 -2.45",
+  "408 x f, copy of flower4, flowerMat4, around 203.604 0.146 1.278, spread 154.704 0.973 2.833, first 63.909 -0.745 2.689, last 381.56 -0.71 3.733",
+  "401 x f, copy of flower0, flowerMat0, around 191.883 0.157 1.225, spread 149.22 0.976 2.882, first 273.694 0.462 -1.816, last -54.35 1.333 -2.281",
+  "390 x f, copy of flower3, flowerMat3, around 189.822 0.203 1.075, spread 151.137 0.919 2.903, first 3.489 1.584 4.706, last 116.402 0.781 -1.563",
+  "6 x stem_merged, box -0.177 0 -0.1 to 0.2 0.714 0.04, 944 corners, stem_merged, invisible, around 0 0 0, spread 0 0 0, first 0 0 0, last 0 0 0",
+]
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 2`] = `
+[
+  "tree at -60 3.462 10.006, scaled 1.024 1.024 1.024",
+  "  t at 0 0.6 0, copy of trunk, trunkMat, casts",
+  "  c at 0 2.6 0, copy of crown, crownMat, casts",
+  "  c2 at 0 3.9 0, copy of crown2, crownMat, casts",
+  "tree at 449.826 0.484 72.321, scaled 2.093 2.093 2.093",
+  "  t at 0 0.6 0, copy of trunk, trunkMat",
+  "  c at 0 2.6 0, copy of crown, crownMat",
+  "  c2 at 0 3.9 0, copy of crown2, crownMat",
+]
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 3`] = `
+{
+  "casting": 360,
+  "count": 373,
+  "least": "-140 -1.284 7.019",
+  "middle": "202.72 1.268 34.177",
+  "most": "468.53 5.973 79.971",
+  "parts": 1119,
+  "size": 1.465,
+  "turn": 0,
+}
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 4`] = `
+[
+  "palm at 475.391 0.485 7.278",
+  "  palmRing at 0 0.45 0, turned 0 0 -0.187, box -0.21 -0.45 -0.21 to 0.21 0.45 0.21, 38 corners, palmTrunk, casts",
+  "  palmRing at 0.158 1.3 0, turned 0 0 -0.187, box -0.2 -0.45 -0.2 to 0.2 0.45 0.2, 38 corners, palmTrunk, casts",
+  "  palmRing at 0.316 2.15 0, turned 0 0 -0.187, box -0.19 -0.45 -0.19 to 0.19 0.45 0.19, 38 corners, palmTrunk, casts",
+  "  palmRing at 0.474 3 0, turned 0 0 -0.187, box -0.18 -0.45 -0.18 to 0.18 0.45 0.18, 38 corners, palmTrunk, casts",
+  "  palmRing at 0.632 3.85 0, turned 0 0 -0.187, box -0.17 -0.45 -0.17 to 0.17 0.45 0.17, 38 corners, palmTrunk, casts",
+  "  palmRing at 0.79 4.7 0, turned 0 0 -0.187, box -0.16 -0.45 -0.16 to 0.16 0.45 0.16, 38 corners, palmTrunk, casts",
+  "  palmRing at 0.948 5.55 0, turned 0 0 -0.187, box -0.15 -0.45 -0.15 to 0.15 0.45 0.15, 38 corners, palmTrunk, casts",
+  "  frond at 2.048 5.75 0, turned 0 0 -0.35, scaled 2.6 0.12 0.6, box -0.5 -0.5 -0.5 to 0.5 0.5 0.5, 231 corners, palmLeaf, casts",
+  "  frond at 1.633 5.75 0.86, turned 0 -0.898 -0.35, scaled 2.6 0.12 0.6, box -0.5 -0.5 -0.5 to 0.5 0.5 0.5, 231 corners, palmLeaf, casts",
+  "  frond at 0.703 5.75 1.072, turned 0 -1.795 -0.35, scaled 2.6 0.12 0.6, box -0.5 -0.5 -0.5 to 0.5 0.5 0.5, 231 corners, palmLeaf, casts",
+  "  frond at -0.044 5.75 0.477, turned 0 -2.693 -0.35, scaled 2.6 0.12 0.6, box -0.5 -0.5 -0.5 to 0.5 0.5 0.5, 231 corners, palmLeaf, casts",
+  "  frond at -0.044 5.75 -0.477, turned 0 -3.59 -0.35, scaled 2.6 0.12 0.6, box -0.5 -0.5 -0.5 to 0.5 0.5 0.5, 231 corners, palmLeaf, casts",
+  "  frond at 0.703 5.75 -1.072, turned 0 -4.488 -0.35, scaled 2.6 0.12 0.6, box -0.5 -0.5 -0.5 to 0.5 0.5 0.5, 231 corners, palmLeaf, casts",
+  "  frond at 1.633 5.75 -0.86, turned 0 -5.386 -0.35, scaled 2.6 0.12 0.6, box -0.5 -0.5 -0.5 to 0.5 0.5 0.5, 231 corners, palmLeaf, casts",
+  "  coconut at 0.748 5.4 -0.15, box -0.15 -0.15 -0.15 to 0.15 0.15 0.15, 231 corners, coconut",
+  "  coconut at 0.948 5.4 -0.15, box -0.15 -0.15 -0.15 to 0.15 0.15 0.15, 231 corners, coconut",
+  "  coconut at 1.148 5.4 -0.15, box -0.15 -0.15 -0.15 to 0.15 0.15 0.15, 231 corners, coconut",
+  "palm at 540.699 -0.284 4.815",
+  "  palmRing at 0 0.45 0, turned 0 0 0.01, box -0.21 -0.45 -0.21 to 0.21 0.45 0.21, 38 corners, palmTrunk, casts",
+  "  palmRing at -0.008 1.3 0, turned 0 0 0.01, box -0.2 -0.45 -0.2 to 0.2 0.45 0.2, 38 corners, palmTrunk, casts",
+  "  palmRing at -0.016 2.15 0, turned 0 0 0.01, box -0.19 -0.45 -0.19 to 0.19 0.45 0.19, 38 corners, palmTrunk, casts",
+  "  palmRing at -0.024 3 0, turned 0 0 0.01, box -0.18 -0.45 -0.18 to 0.18 0.45 0.18, 38 corners, palmTrunk, casts",
+  "  palmRing at -0.033 3.85 0, turned 0 0 0.01, box -0.17 -0.45 -0.17 to 0.17 0.45 0.17, 38 corners, palmTrunk, casts",
+  "  palmRing at -0.041 4.7 0, turned 0 0 0.01, box -0.16 -0.45 -0.16 to 0.16 0.45 0.16, 38 corners, palmTrunk, casts",
+  "  palmRing at -0.049 5.55 0, turned 0 0 0.01, box -0.15 -0.45 -0.15 to 0.15 0.45 0.15, 38 corners, palmTrunk, casts",
+  "  frond at 1.051 5.75 0, turned 0 0 -0.35, scaled 2.6 0.12 0.6, box -0.5 -0.5 -0.5 to 0.5 0.5 0.5, 231 corners, palmLeaf, casts",
+  "  frond at 0.637 5.75 0.86, turned 0 -0.898 -0.35, scaled 2.6 0.12 0.6, box -0.5 -0.5 -0.5 to 0.5 0.5 0.5, 231 corners, palmLeaf, casts",
+  "  frond at -0.294 5.75 1.072, turned 0 -1.795 -0.35, scaled 2.6 0.12 0.6, box -0.5 -0.5 -0.5 to 0.5 0.5 0.5, 231 corners, palmLeaf, casts",
+  "  frond at -1.04 5.75 0.477, turned 0 -2.693 -0.35, scaled 2.6 0.12 0.6, box -0.5 -0.5 -0.5 to 0.5 0.5 0.5, 231 corners, palmLeaf, casts",
+  "  frond at -1.04 5.75 -0.477, turned 0 -3.59 -0.35, scaled 2.6 0.12 0.6, box -0.5 -0.5 -0.5 to 0.5 0.5 0.5, 231 corners, palmLeaf, casts",
+  "  frond at -0.294 5.75 -1.072, turned 0 -4.488 -0.35, scaled 2.6 0.12 0.6, box -0.5 -0.5 -0.5 to 0.5 0.5 0.5, 231 corners, palmLeaf, casts",
+  "  frond at 0.637 5.75 -0.86, turned 0 -5.386 -0.35, scaled 2.6 0.12 0.6, box -0.5 -0.5 -0.5 to 0.5 0.5 0.5, 231 corners, palmLeaf, casts",
+  "  coconut at -0.249 5.4 -0.15, box -0.15 -0.15 -0.15 to 0.15 0.15 0.15, 231 corners, coconut",
+  "  coconut at -0.049 5.4 -0.15, box -0.15 -0.15 -0.15 to 0.15 0.15 0.15, 231 corners, coconut",
+  "  coconut at 0.151 5.4 -0.15, box -0.15 -0.15 -0.15 to 0.15 0.15 0.15, 231 corners, coconut",
+]
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 5`] = `
+{
+  "casting": 154,
+  "count": 11,
+  "least": "475.391 -0.284 3.959",
+  "middle": "508.59 0.153 6.62",
+  "most": "540.699 0.485 9.358",
+  "parts": 187,
+  "size": 1,
+  "turn": 0,
+}
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 6`] = `
+[
+  "cloud at 311.811 27.063 109.406",
+  "  puff at -6.8 1.321 1.341, scaled 1 0.6 1, box -4.349 -4.349 -4.349 to 4.349 4.349 4.349, 325 corners, cloudMat",
+  "  puff at -3.3 0.702 1.071, scaled 1 0.6 1, box -4.63 -4.63 -4.63 to 4.63 4.63 4.63, 325 corners, cloudMat",
+  "  puff at 0.2 0.069 0.123, scaled 1 0.6 1, box -4.942 -4.942 -4.942 to 4.942 4.942 4.942, 325 corners, cloudMat",
+  "  puff at 3.7 0.802 1.054, scaled 1 0.6 1, box -3.092 -3.092 -3.092 to 3.092 3.092 3.092, 325 corners, cloudMat",
+  "cloud at 40.306 29.569 95.522",
+  "  puff at -6.8 0.474 1.084, scaled 1 0.6 1, box -4.076 -4.076 -4.076 to 4.076 4.076 4.076, 325 corners, cloudMat",
+  "  puff at -3.3 1.115 0.051, scaled 1 0.6 1, box -4.189 -4.189 -4.189 to 4.189 4.189 4.189, 325 corners, cloudMat",
+  "  puff at 0.2 0.347 0.571, scaled 1 0.6 1, box -3.428 -3.428 -3.428 to 3.428 3.428 3.428, 325 corners, cloudMat",
+  "  puff at 3.7 0.02 0.584, scaled 1 0.6 1, box -2.807 -2.807 -2.807 to 2.807 2.807 2.807, 325 corners, cloudMat",
+]
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 7`] = `
+{
+  "casting": 0,
+  "count": 14,
+  "least": "-55.177 27.063 91.594",
+  "middle": "287.615 32.582 103.197",
+  "most": "699.686 39.492 128.091",
+  "parts": 49,
+  "size": 1,
+  "turn": 0,
+}
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 8`] = `
+[
+  "bush at 8 0.425 -2.35, scaled 0.75 0.75 0.75",
+  "  bushPuff at 0 0.7 0, box -0.85 -0.85 -0.85 to 0.85 0.85 0.85, 325 corners, bushMat, casts, shaded",
+  "  bushPuff at -0.75 0.5 0.1, box -0.6 -0.6 -0.6 to 0.6 0.6 0.6, 325 corners, bushMat2, casts, shaded",
+  "  bushPuff at 0.75 0.5 0.05, box -0.65 -0.65 -0.65 to 0.65 0.65 0.65, 325 corners, bushMat2, casts, shaded",
+  "  bushPuff at 0.2 1.25 0.1, box -0.55 -0.55 -0.55 to 0.55 0.55 0.55, 325 corners, bushMat, casts, shaded",
+  "  berry at -0.6 0.6 -0.75, box -0.07 -0.07 -0.07 to 0.07 0.07 0.07, 153 corners, berryMat",
+  "  berry at -0.2 1.1 -0.75, box -0.07 -0.07 -0.07 to 0.07 0.07 0.07, 153 corners, berryMat",
+  "  berry at 0.2 0.6 -0.75, box -0.07 -0.07 -0.07 to 0.07 0.07 0.07, 153 corners, berryMat",
+  "  berry at 0.6 1.1 -0.75, box -0.07 -0.07 -0.07 to 0.07 0.07 0.07, 153 corners, berryMat",
+  "bush at 452 -0.547 -2.35, scaled 0.89 0.89 0.89",
+  "  bushPuff at 0 0.7 0, box -0.85 -0.85 -0.85 to 0.85 0.85 0.85, 325 corners, bushMat, casts, shaded",
+  "  bushPuff at -0.75 0.5 0.1, box -0.6 -0.6 -0.6 to 0.6 0.6 0.6, 325 corners, bushMat2, casts, shaded",
+  "  bushPuff at 0.75 0.5 0.05, box -0.65 -0.65 -0.65 to 0.65 0.65 0.65, 325 corners, bushMat2, casts, shaded",
+  "  bushPuff at 0.2 1.25 0.1, box -0.55 -0.55 -0.55 to 0.55 0.55 0.55, 325 corners, bushMat, casts, shaded",
+  "  berry at -0.6 0.6 -0.75, box -0.07 -0.07 -0.07 to 0.07 0.07 0.07, 153 corners, berryMat",
+  "  berry at -0.2 1.1 -0.75, box -0.07 -0.07 -0.07 to 0.07 0.07 0.07, 153 corners, berryMat",
+  "  berry at 0.2 0.6 -0.75, box -0.07 -0.07 -0.07 to 0.07 0.07 0.07, 153 corners, berryMat",
+  "  berry at 0.6 1.1 -0.75, box -0.07 -0.07 -0.07 to 0.07 0.07 0.07, 153 corners, berryMat",
+]
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 9`] = `
+{
+  "casting": 88,
+  "count": 22,
+  "least": "8 -2.104 -2.35",
+  "middle": "230.409 -0.17 -2.207",
+  "most": "452 1.816 -2.05",
+  "parts": 176,
+  "size": 0.884,
+  "turn": 0,
+}
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 10`] = `
+[
+  "b at 255.787 1.319 5.471, turned 0 0.216 0, scaled 1.248 1.248 1.248, copy of stem_merged, stem_merged",
+  "b at 249.358 0.758 -3.038, turned 0 0.086 0, scaled 1.134 1.134 1.134, copy of stem_merged, stem_merged",
+]
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 11`] = `
+{
+  "casting": 0,
+  "count": 666,
+  "least": "-58.632 -2 -3.594",
+  "middle": "211.817 0.155 1.927",
+  "most": "459.643 2.475 6.391",
+  "parts": 0,
+  "size": 1.149,
+  "turn": -0.004,
+}
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 12`] = `
+[
+  "skyMat: #ffffff, glow #ffffff, shine #ffffff 64, unlit, no fog",
+  "grassMat: #ffffff, glow #000000, shine #0a0a0a 64, both sides, lit from both sides",
+  "soilMat: #8a5a36, glow #070503, shine #050505 32, both sides, lit from both sides",
+  "hillNearMat: #3f8f38, glow #010301, shine #050505 32, both sides, lit from both sides",
+  "hillFarMat: #2f6b3c, glow #010201, shine #050505 32, both sides, lit from both sides",
+  "mountainsMat: #6d82a0, glow #020303, shine #050505 32, both sides, lit from both sides",
+  "lakeMat: #5fb3d9, glow #0b151a, shine #e6e6e6 64",
+  "trunkMat: #6b4428, glow #000000, shine #0d0d0d 32",
+  "crownMat: #2f8f3a, glow #010402, shine #1a1a1a 32",
+  "bushMat: #3f9f45, glow #030803, shine #1a1a1a 32",
+  "bushMat2: #57b94d, glow #050b05, shine #1a1a1a 32",
+  "berryMat: #ff5c8a, glow #4d1c29, shine #4d4d4d 32",
+  "seaMat: #3fb6e0, glow #091b22, shine #e6e6e6 80, alpha 0.92",
+  "foamMat: #ffffff, glow #808080, shine #333333 32",
+  "palmTrunk: #a8784a, glow #050402, shine #0d0d0d 32",
+  "palmLeaf: #3fae4a, glow #040a04, shine #262626 32",
+  "coconut: #6b4428, glow #000000, shine #333333 32",
+  "poleMat: #ffffff, glow #333333, shine #666666 32",
+  "shade0: #ff5c8a, glow #260e15, shine #333333 32",
+  "shade1: #ffffff, glow #262626, shine #333333 32",
+  "shade2: #ffd23f, glow #261f09, shine #333333 32",
+  "shade3: #ffffff, glow #262626, shine #333333 32",
+  "shade4: #ff5c8a, glow #260e15, shine #333333 32",
+  "shade5: #ffffff, glow #262626, shine #333333 32",
+  "shade6: #ffd23f, glow #261f09, shine #333333 32",
+  "shade7: #ffffff, glow #262626, shine #333333 32",
+  "towelMat: #6ec6ff, glow #111e26, shine #1a1a1a 32",
+  "starfishMat: #ff8a3d, glow #331c0c, shine #333333 32, both sides",
+  "shellMat: #ffe0ee, glow #332d30, shine #808080 32",
+  "flowerMat0: #ff8fb8, glow #331d25, shine #1a1a1a 32",
+  "flowerMat1: #ffd166, glow #332a14, shine #1a1a1a 32",
+  "flowerMat2: #b69cff, glow #241f33, shine #1a1a1a 32",
+  "flowerMat3: #ffffff, glow #333333, shine #1a1a1a 32",
+  "flowerMat4: #ff6b6b, glow #331515, shine #1a1a1a 32",
+  "stemMat: #3c9a36, glow #030803, shine #0d0d0d 32",
+  "blossomHeart: #ffd23f, glow #4d3f13, shine #333333 32",
+  "petal0: #ff7eb6, glow #331924, shine #1a1a1a 32",
+  "petal1: #ffffff, glow #333333, shine #1a1a1a 32",
+  "petal2: #b388ff, glow #241b33, shine #1a1a1a 32",
+  "petal3: #ff6b6b, glow #331515, shine #1a1a1a 32",
+  "petal4: #6ec6ff, glow #162833, shine #1a1a1a 32",
+  "petal5: #ffb347, glow #33240e, shine #1a1a1a 32",
+  "cloudMat: #ffffff, glow #8c8c8c, shine #000000 32, no fog",
+]
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 13`] = `
+[
+  "0 600 0 coloured 0.353 0.608 0.878",
+  "0 600 0 coloured 0.353 0.608 0.878",
+  "142.542 582.565 17.308 coloured 0.353 0.608 0.878",
+  "-280.505 493.79 -193.619 coloured 0.374 0.622 0.883",
+  "406.381 340.839 280.505 coloured 0.452 0.671 0.898",
+  "394.973 72.322 -445.832 coloured 0.627 0.783 0.932",
+  "338.354 -72.322 490.19 coloured 0.812 0.902 0.969",
+  "-67.622 -212.763 556.919 coloured 0.812 0.902 0.969",
+  "330.935 -493.79 -81.568 coloured 0.812 0.902 0.969",
+  "75.447 -561.01 -198.937 coloured 0.812 0.902 0.969",
+  "-47.958 -595.625 54.134 coloured 0.812 0.902 0.969",
+  "0 -600 0 coloured 0.812 0.902 0.969",
+]
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 14`] = `
+[
+  "-60 2.01 -4 coloured 0.385 0.73 0.272",
+  "129 -0.786 -4 coloured 0.404 0.742 0.281",
+  "633 -1.004 -4 coloured 0.966 0.859 0.643",
+  "500 0.06 -2.5 coloured 0.967 0.861 0.646",
+  "619 -0.892 -1 coloured 0.964 0.856 0.638",
+  "-25.5 -0.542 2 coloured 0.391 0.734 0.275",
+  "605 -0.78 2 coloured 0.964 0.855 0.637",
+  "345.5 0.143 4 coloured 0.463 0.779 0.31",
+  "-46.5 1.91 9 coloured 0.342 0.703 0.251",
+  "457.5 1.014 9 coloured 0.54 0.779 0.373",
+  "324.5 2.883 12 coloured 0.331 0.696 0.246",
+  "640 1.516 12 coloured 0.999 0.905 0.72",
+]
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 15`] = `
+[
+  "-60 -7.891 -4.4",
+  "-18 -11.669 -4.4",
+  "94 -7.843 -4.4",
+  "220 -10.435 -4.4",
+  "402 -9.7 -4.4",
+  "570 -10.672 -4.4",
+  "9.5 0.544 -4",
+  "107.5 0.314 -4",
+  "331.5 1.851 -4",
+  "443.5 -0.649 -4",
+  "569.5 -0.496 -4",
+  "640 -1.06 -4",
+]
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 16`] = `
+[
+  "-160 0.149 20",
+  "-80 1.438 20",
+  "136 1.042 20",
+  "380 0.864 20",
+  "732 -4 20",
+  "154 -0.365 26",
+  "424 2.239 26",
+  "614 -4 26",
+  "144 -0.456 32",
+  "360 0.067 32",
+  "604 -4 32",
+  "740 -4 32",
+]
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 17`] = `
+[
+  "-160 0.621 70",
+  "-80 2.879 70",
+  "136 2.995 70",
+  "380 2.785 70",
+  "732 -4 70",
+  "154 3.401 80",
+  "424 3.376 80",
+  "614 -4 80",
+  "144 0.91 90",
+  "360 0.313 90",
+  "604 -4 90",
+  "740 -4 90",
+]
+`;
+
+exports[`the landscape > has a sky, hills, water, trees, bushes, flowers, clouds and a beach 18`] = `
+[
+  "-160 21.323 140",
+  "-80 16.897 140",
+  "136 3.532 140",
+  "380 16.056 140",
+  "732 16.897 140",
+  "154 3.882 160",
+  "424 23.607 160",
+  "614 5.541 160",
+  "144 0.098 180",
+  "360 6.148 180",
+  "604 1.169 180",
+  "740 7.205 180",
+]
+`;

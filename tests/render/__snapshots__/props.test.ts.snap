@@ -1,0 +1,42 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`builds a ball of wool, a ball with a bell, a mouse and two kinds of bowls 1`] = `
+[
+  "toy1 at 5 1 1.7",
+  "  yarn at 0 0 0, box -0.25 -0.25 -0.25 to 0.25 0.25 0.25, 561 corners, yarnMat, casts",
+  "  strand at 0 0 0, box -0.272 -0.022 -0.272 to 0.273 0.023 0.273, 441 corners, strandMat, casts",
+  "  strand at 0 0 0, turned 1.1 0.7 0.5, box -0.272 -0.022 -0.272 to 0.273 0.023 0.273, 441 corners, strandMat, casts",
+  "  strand at 0 0 0, turned 2.2 1.4 1, box -0.272 -0.022 -0.272 to 0.273 0.023 0.273, 441 corners, strandMat, casts",
+  "toy2 at 5 1 1.7",
+  "  ball at 0 0 0, box -0.225 -0.225 -0.225 to 0.225 0.225 0.225, 561 corners, ballMat, casts",
+  "  stripe at 0 0 0, box -0.26 -0.03 -0.26 to 0.26 0.03 0.26, 441 corners, ballStripe, casts",
+  "  bell at 0 0.24 0, box -0.07 -0.07 -0.07 to 0.07 0.07 0.07, 231 corners, bellMat, casts",
+  "toy3 at 5 1 1.7",
+  "  mouse at 0 0 0, scaled 1.4 0.7 0.8, box -0.2 -0.2 -0.2 to 0.2 0.2 0.2, 435 corners, mouseMat, casts",
+  "  ear at 0.18 0.13 -0.09, box -0.07 -0.07 -0.07 to 0.07 0.07 0.07, 231 corners, mousePink, casts",
+  "  ear at 0.18 0.13 0.09, box -0.07 -0.07 -0.07 to 0.07 0.07 0.07, 231 corners, mousePink, casts",
+  "  nose at 0.3 0 0, box -0.03 -0.03 -0.03 to 0.03 0.03 0.03, 2415 corners, mousePink, casts",
+  "  tail at -0.4 0.05 0, turned 0 0 1.309, box -0.015 -0.2 -0.015 to 0.015 0.2 0.015, 102 corners, mousePink, casts",
+  "bowl4 at 60 -0.825 1",
+  "  groundBowl at 0 0.13 0, box -0.45 -0.125 -0.45 to 0.45 0.125 0.45, 102 corners, groundDish, casts",
+  "  groundFill at 0 0.24 0, box -0.39 -0.025 -0.39 to 0.39 0.025 0.39, 102 corners, groundKibble, casts",
+  "bowl5 at 60 -0.825 1",
+  "  groundBowl at 0 0.13 0, box -0.45 -0.125 -0.45 to 0.45 0.125 0.45, 102 corners, groundDish, casts",
+  "  groundFill at 0 0.24 0, box -0.39 -0.025 -0.39 to 0.39 0.025 0.39, 102 corners, groundMilk, casts",
+]
+`;
+
+exports[`builds a ball of wool, a ball with a bell, a mouse and two kinds of bowls 2`] = `
+[
+  "yarnMat: #ff6fa8, glow #1a0b11, shine #262626 32",
+  "strandMat: #d94a86, glow #0b0407, shine #262626 32",
+  "ballMat: #ffffff, glow #262626, shine #999999 32",
+  "ballStripe: #4aa3ff, glow #0b1826, shine #999999 32",
+  "bellMat: #ffd23f, glow #4d3f13, shine #e6e6e6 32",
+  "mouseMat: #a9a2b3, glow #080809, shine #333333 32",
+  "mousePink: #ff9fb8, glow #332025, shine #1a1a1a 32",
+  "groundDish: #6ec6ff, glow #0b141a, shine #666666 32",
+  "groundKibble: #a0632f, glow #080502, shine #1a1a1a 32",
+  "groundMilk: #ffffff, glow #666666, shine #666666 32",
+]
+`;

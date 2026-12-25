@@ -47,8 +47,11 @@ scripts/docker-check.sh            # Docker-Image bauen und prüfen
   CSS, `localStorage`.
 - `src/audio.ts` — niedliche Geräusche, synthetisch mit Web Audio.
 - `src/app.ts` — Tastatur, Spielschleife, verbindet alles.
-- `tests/` — Vitest-Tests: für `src/core` und einzelne Bausteine in Node, in `tests/browser/` für das ganze
-  Spiel im headless Chromium.
+- `tests/` — Vitest-Tests:
+  - in Node: `tests/core/` Spielregeln, `tests/render/` Babylon-Szene mit der `NullEngine`, `tests/ui/`,
+    `tests/app.test.ts` und `tests/main.test.ts` mit happy-dom, `tests/audio.test.ts`,
+  - `tests/browser/` das ganze Spiel im headless Chromium,
+  - `tests/scripts/` die Skripte der Workflows, `tests/support/` Hilfen und Ersatz für den Browser.
 - `e2e/` — Playwright-Tests im echten Browser (Hook: `window.__katzen`); `save.spec.ts` läuft lokal auch
   in Firefox.
 - Entscheidung (2026-09-29): Die GitHub-Runner sind knapp und haben keine GPU. Deshalb laufen dort nur

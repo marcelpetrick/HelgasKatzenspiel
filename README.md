@@ -240,7 +240,11 @@ src/ui/      HUD, title screen, menus (shop, cats, figure, school, cooking), Ger
 src/audio.ts synthesized sound effects
 src/app.ts   keyboard, game loop, wires everything together
 e2e/         Playwright browser tests
-tests/       Vitest unit tests; tests/browser/ runs the whole game in headless Chromium
+tests/       Vitest tests in Node: tests/core/ for the rules, tests/render/ for the scene (Babylon's
+             NullEngine), tests/ui/ and tests/app.test.ts for menus and keys (happy-dom)
+tests/browser/ the whole game in headless Chromium
+tests/scripts/ the scripts of the workflows
+tests/support/ helpers and stand-ins for the browser
 ```
 
 ## Versioning

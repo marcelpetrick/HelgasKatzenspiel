@@ -1,0 +1,110 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a saved game > looks like this 1`] = `
+{
+  "bowls": [
+    {
+      "fixed": true,
+      "kind": "milk",
+      "place": "house",
+      "portions": 1,
+      "x": 2008.3,
+      "z": -0.6,
+    },
+    {
+      "fixed": true,
+      "kind": "food",
+      "place": "house",
+      "portions": 0,
+      "x": 2009.7,
+      "z": -0.6,
+    },
+    {
+      "fixed": false,
+      "kind": "food",
+      "place": "garden",
+      "portions": 2,
+      "x": 320,
+      "z": 0.5,
+    },
+  ],
+  "cats": [
+    {
+      "coat": "lila",
+      "growth": 1.1,
+      "love": 5,
+      "name": "Mimi",
+      "place": "garden",
+      "plump": 0.25,
+      "size": 1.2,
+      "x": 310,
+      "z": -1,
+    },
+    {
+      "coat": "grau",
+      "growth": 1,
+      "love": 0,
+      "name": "Felix",
+      "place": "garden",
+      "plump": 0,
+      "size": 1,
+      "x": 301,
+      "z": 1,
+    },
+    {
+      "coat": "grau",
+      "growth": 1,
+      "love": 0,
+      "name": "Luna",
+      "place": "garden",
+      "plump": 0,
+      "size": 1,
+      "x": 301,
+      "z": 1,
+    },
+  ],
+  "coins": [
+    {
+      "place": "garden",
+      "x": 340,
+      "y": 1.5,
+      "z": 2,
+    },
+  ],
+  "girl": {
+    "backpack": [
+      2,
+    ],
+    "boost": 30,
+    "carrying": 1,
+    "place": "garden",
+    "x": 300,
+    "z": 1,
+  },
+  "hearts": 7,
+  "heartsSinceCoin": 2,
+  "heartsSinceKitten": 11,
+  "meal": "kakao",
+  "spotCoins": {
+    "bathCabinet": 2,
+    "bathtub": 0,
+    "bed": 0,
+    "bowls": 0,
+    "cupboard": 0,
+    "exit": 0,
+    "fridge": 3,
+    "stove": 0,
+    "table": 0,
+    "wardrobe": 1,
+  },
+  "toys": [
+    {
+      "kind": "yarn",
+      "place": "garden",
+      "x": 330,
+      "z": -0.5,
+    },
+  ],
+  "version": 2,
+}
+`;
