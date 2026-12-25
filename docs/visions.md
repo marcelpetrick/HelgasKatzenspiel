@@ -76,7 +76,7 @@ Kampf, kein Krieg.
 
 - `README.md` mit Badges, Anleitung und Screenshot; Lizenz GPLv3.
 - Atomare Commits, Versionsnummer steigt mit jedem Commit.
-- `localPipeline.sh`: Lint, Formatierung, Typprüfung, Tests (≥ 95 % Abdeckung), Build, E2E im Browser —
+- `localPipeline.sh`: Lint, Formatierung, Typprüfung, Tests (≥ 99 % Abdeckung), Build, E2E im Browser —
   damit das Spiel nicht abstürzt. GitHub Actions spiegeln die Pipeline.
 
 ## Umsetzungsplan
@@ -134,7 +134,7 @@ Kampf, kein Krieg.
 
 Noch nicht begonnen; erst mit Helga und Papa besprechen, dann oben als Wunsch eintragen.
 
-- [ ] Auf TypeScript 7 umsteigen, sobald `typescript-eslint` es unterstützt (8.71.0 kann nur < 6.1).
+- [ ] Auf TypeScript 7 umsteigen, sobald `typescript-eslint` es unterstützt (8.77.0 kann nur < 6.1).
       `@types/node` erst mit dem nächsten Node-LTS in CI und Docker anheben (jetzt Node 24).
 - [ ] Riesenkatze, größer als Helga: heute höchstens etwa 2,1-mal so groß wie normal (Größe 1,6 ×
       Wachstum 1,25), sie reicht nur bis zum Gesicht. Dafür müssen Türen, Räume, Näpfe, Tragen und

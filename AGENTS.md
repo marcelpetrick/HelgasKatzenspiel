@@ -46,7 +46,8 @@ scripts/docker-check.sh            # Docker-Image bauen und prüfen
   CSS, `localStorage`.
 - `src/audio.ts` — niedliche Geräusche, synthetisch mit Web Audio.
 - `src/app.ts` — Tastatur, Spielschleife, verbindet alles.
-- `tests/` — Vitest-Tests für `src/core`.
+- `tests/` — Vitest-Tests: für `src/core` und einzelne Bausteine in Node, in `tests/browser/` für das ganze
+  Spiel im headless Chromium.
 - `e2e/` — Playwright-Tests im echten Browser (Hook: `window.__katzen`); `save.spec.ts` läuft lokal auch
   in Firefox.
 - Entscheidung (2026-09-29): Die GitHub-Runner sind knapp und haben keine GPU. Deshalb laufen dort nur
@@ -63,7 +64,8 @@ explizit importieren.
 - Direkt auf `main`, atomare Commits, Conventional Commits.
 - Jeder Commit hebt die Version in `package.json` an: Patch für Kleines, Minor für neue Features.
 - Vor jedem Commit: `./localPipeline.sh` muss grün sein (GitHub Actions führt dasselbe aus).
-- Zeilen- und Zweigabdeckung von `src/core` ≥ 99 %; neue Regeln gehören nach `src/core` und bekommen Tests.
+- Zeilen- und Zweigabdeckung ≥ 99 %, für `src/core` allein und für ganz `src/` (`npm run coverage:check`,
+  auf GitHub Pflicht); neue Regeln gehören nach `src/core` und bekommen Tests.
 - Neue Dateien bekommen den SPDX-Header (GPL-3.0-or-later, Marcel Petrick).
 - Pushen nach `main` ist erlaubt, wenn die Pipeline grün ist. Releases entstehen über Tags `vX.Y.Z`
   (Workflow `release.yml`); erst nach einem erfolgreichen Release landet

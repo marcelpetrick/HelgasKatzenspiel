@@ -171,8 +171,8 @@ GitHub Pages uses **GitHub Actions** as its publishing source.
 | markdown     | markdownlint                                                         |
 | typecheck    | `tsc --noEmit`, strict                                               |
 | coverage     | Vitest unit tests for `src/core`, 99% line and branch minimum        |
-| coverage-all | Vitest measures all production TypeScript using Node and Chromium    |
 | build        | Vite production build                                                |
+| coverage-all | Vitest measures all production TypeScript using Node and Chromium    |
 | e2e          | Playwright in headless Chromium (locally also Firefox and two tabs)  |
 | docker       | builds the image and checks it serves the game (`--no-docker` skips) |
 
@@ -208,7 +208,7 @@ src/ui/      HUD, title screen, menus (shop, cats, figure, school, cooking), Ger
 src/audio.ts synthesized sound effects
 src/app.ts   keyboard, game loop, wires everything together
 e2e/         Playwright browser tests
-tests/       Vitest unit tests
+tests/       Vitest unit tests; tests/browser/ runs the whole game in headless Chromium
 ```
 
 ## Versioning
