@@ -11,7 +11,9 @@ import { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator'
 import '@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent';
 import { ImageProcessingConfiguration } from '@babylonjs/core/Materials/imageProcessingConfiguration';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
+import { Frustum } from '@babylonjs/core/Maths/math.frustum';
 import { Matrix, Vector3 } from '@babylonjs/core/Maths/math.vector';
+import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { DefaultRenderingPipeline } from '@babylonjs/core/PostProcesses/RenderPipeline/Pipelines/defaultRenderingPipeline';
 import type { Game, GameEvent } from '../core/game';
@@ -34,6 +36,24 @@ const VIEW = {
   shop: { distance: 14, lift: 1.2, look: 2.6, halfWidth: 9, sun: 0.75, ambient: 0.5, bloom: 0.08 },
 } as const;
 const SUN_DIR = new Vector3(-0.45, -0.8, 0.55).normalize();
+
+/** Every tree and house of the world casts a shadow, but only those inside the sun's shadow box can reach the map. */
+function skipDistantCasters(shadows: ShadowGenerator): void {
+  const map = shadows.getShadowMap();
+  if (!map) return;
+  const inside: AbstractMesh[] = [];
+  map.getCustomRenderList = (_pass, casters, count) => {
+    const box = Frustum.GetPlanes(shadows.getTransformMatrix());
+    // The normal bias moves surfaces a little, so the box is taken slightly wider.
+    for (const plane of box) plane.d += 0.1;
+    inside.length = 0;
+    for (let i = 0; i < count; i++) {
+      const caster = casters?.[i];
+      if (caster?.isInFrustum(box)) inside.push(caster);
+    }
+    return inside;
+  };
+}
 
 /** One Babylon scene showing the game: garden, house, shop, girl, cats, effects and a following camera. */
 export class World {
@@ -101,6 +121,7 @@ export class World {
       this.addCaster = (m: Mesh) => {
         shadows.addShadowCaster(m, false);
       };
+      skipDistantCasters(shadows);
 
       const glow = new GlowLayer('glow', scene, { blurKernelSize: 32, mainTextureRatio: 0.5 });
       glow.intensity = 0.7;
