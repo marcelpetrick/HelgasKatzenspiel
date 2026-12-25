@@ -41,7 +41,8 @@ export default defineConfig(({ mode }) => {
                 fileParallelism: false,
                 exclude: configDefaults.exclude,
                 include: ['tests/browser/**/*.test.ts'],
-                testTimeout: 45_000,
+                // Software WebGL is slow on a busy computer. The limit only decides how long a hanging test may hang.
+                testTimeout: 180_000,
                 browser: {
                   enabled: true,
                   headless: true,

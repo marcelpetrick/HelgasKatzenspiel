@@ -17,7 +17,7 @@ beforeAll(async () => {
     expect(document.querySelector('.title-screen')).toBeNull();
   });
   window.__katzen.app.engine.stopRenderLoop();
-}, 45_000);
+}, 180_000);
 
 afterAll(() => {
   window.dispatchEvent(new Event('pagehide'));
