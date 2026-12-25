@@ -9,6 +9,7 @@ fliegt, geht zur Schule, verdient Münzen, kauft im Katzenladen ein und schmück
 ## Neu in dieser Version
 
 - Das Spiel sieht aus wie vorher und spielt sich wie vorher. Gespeicherte Spielstände gehen weiter.
+- Das Spiel ist schneller geladen und muss für jedes Bild viel weniger rechnen, vor allem mit vielen Katzen.
 - Unter der Haube ist aufgeräumt: Die 3D-Technik Babylon.js und die Werkzeuge sind auf dem neuesten
   passenden Stand.
 - Mehr Prüfungen passen darauf auf, dass nichts kaputtgeht, zum Beispiel der Spielstand, wenn der
