@@ -28,15 +28,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: Build and deploy site
+  build:
+    name: Build site
     # Only main is published, also when somebody starts this by hand on another branch.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -74,6 +71,19 @@ jobs:
         uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: dist
+
+  # A job of its own, so that a failed deployment can be run again. Uploading the site a second time in the
+  # same run would make every further attempt fail.
+  deploy:
+    name: Deploy site
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7.0.1
 
       - name: Check that no newer commit is on main
         id: main
