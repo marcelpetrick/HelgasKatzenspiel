@@ -154,7 +154,8 @@ have succeeded.
 Every push to `main` also builds the static site with [`pages.yml`](.github/workflows/pages.yml) and
 publishes it at
 [`marcelpetrick.github.io/HelgasKatzenspiel`](https://marcelpetrick.github.io/HelgasKatzenspiel/).
-GitHub Pages uses **GitHub Actions** as its publishing source.
+A run that is no longer for the newest commit on `main` publishes nothing. GitHub Pages uses
+**GitHub Actions** as its publishing source.
 
 ## Testing and the pipeline
 
@@ -200,7 +201,8 @@ killed changes among all changes, and the workflow fails when it is below 80% or
 Only a failed test kills a change: changes that ran into a time limit, crashed, did not compile or were
 ignored lower the score and are listed one by one.
 
-Then the Pages workflow runs again and updates the badge.
+A newer push never cancels a run on `main`. After each run the Pages workflow starts again and updates the
+badge from the newest completed run on `main`; if that one has no score, the badge says "unknown".
 
 A changed program can do unexpected things, so on your own computer run it in its own process namespace
 (Linux). One part at a time:
@@ -216,13 +218,15 @@ Other single steps are `npm test`, `npm run lint`, `npm run typecheck`, `npm run
 
 ## Scripts
 
-| Script                                                              | Purpose                                                            |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| [`localPipeline.sh`](localPipeline.sh)                              | the quality gate above; `--help` lists the stages                  |
-| [`scripts/docker-check.sh`](scripts/docker-check.sh) `[tag]`        | builds the image, starts it on a free port, checks page and bundle |
-| [`scripts/screenshot.mjs`](scripts/screenshot.mjs) `[url] [outDir]` | retakes the README screenshots from a running game                 |
-| [`scripts/coverage-badges.mjs`](scripts/coverage-badges.mjs)        | writes the data of the coverage and mutation badges for Pages      |
-| [`scripts/mutation-gate.mjs`](scripts/mutation-gate.mjs)            | adds up the mutation results and checks the 80% minimum            |
+| Script                                                                   | Purpose                                                            |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| [`localPipeline.sh`](localPipeline.sh)                                   | the quality gate above; `--help` lists the stages                  |
+| [`scripts/docker-check.sh`](scripts/docker-check.sh) `[tag]`             | builds the image, starts it on a free port, checks page and bundle |
+| [`scripts/screenshot.mjs`](scripts/screenshot.mjs) `[url] [outDir]`      | retakes the README screenshots from a running game                 |
+| [`scripts/coverage-badges.mjs`](scripts/coverage-badges.mjs)             | writes the data of the coverage and mutation badges for Pages      |
+| [`scripts/mutation-gate.mjs`](scripts/mutation-gate.mjs)                 | adds up the mutation results and checks the 80% minimum            |
+| [`scripts/fetch-mutation-summary.sh`](scripts/fetch-mutation-summary.sh) | gets the newest mutation score on `main` for the badge             |
+| [`scripts/check-newest.sh`](scripts/check-newest.sh)                     | tells Pages whether its commit is still the newest one on `main`   |
 
 ## Project layout
 

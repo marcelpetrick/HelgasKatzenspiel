@@ -2,11 +2,16 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # Builds the static Vite site and publishes it at
-# https://marcelpetrick.github.io/HelgasKatzenspiel/ after every push to main.
+# https://marcelpetrick.github.io/HelgasKatzenspiel/ after every push to main. The mutation tests take much
+# longer than that, so this workflow runs once more when they are done, to show their score in the README.
 name: Pages
 
 on:
   push:
+    branches: [main]
+  workflow_run:
+    workflows: [Mutation]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 
@@ -17,13 +22,16 @@ permissions:
   pages: write
   id-token: write
 
+# One after the other. A run for another branch must not push a waiting one for main out of the queue.
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   deploy:
     name: Build and deploy site
+    # Only main is published, also when somebody starts this by hand on another branch.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment:
@@ -52,17 +60,12 @@ jobs:
       - name: Measure coverage
         run: npm run coverage:all
 
-      # The Mutation workflow is slow, so the site does not wait for it: take its newest result here. That
-      # workflow starts this one again when it is done. Without any result the badge says "not measured yet".
-      - name: Fetch the newest mutation result
+      # Only the newest completed run on main counts. If it ended without a score, the badge says "unknown"
+      # instead of showing an older number.
+      - name: Fetch the score of the newest completed mutation run
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          runs="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow mutation.yml --branch main --status completed \
-            --limit 20 --json databaseId --jq '.[].databaseId')" || runs=""
-          for run in $runs; do
-            if gh run download "$run" --repo "$GITHUB_REPOSITORY" --name mutation-summary --dir reports; then break; fi
-          done
+        run: scripts/fetch-mutation-summary.sh
 
       - name: Prepare README badges
         run: node scripts/coverage-badges.mjs
@@ -72,6 +75,11 @@ jobs:
         with:
           path: dist
 
+      - name: Check that no newer commit is on main
+        id: main
+        run: scripts/check-newest.sh
+
       - name: Deploy to GitHub Pages
         id: deployment
+        if: steps.main.outputs.newest == 'true'
         uses: actions/deploy-pages@v5.0.1

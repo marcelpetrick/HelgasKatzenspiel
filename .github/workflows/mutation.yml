@@ -13,9 +13,11 @@ on:
 permissions:
   contents: read
 
+# Every push to main gets its own score: no newer run may cancel it, not even while it still waits. On
+# other branches only the newest run counts.
 concurrency:
-  group: mutation-${{ github.ref }}
-  cancel-in-progress: true
+  group: mutation-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   part:
@@ -73,10 +75,6 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      contents: read
-      # Lets the last step start the Pages workflow.
-      actions: write
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -93,18 +91,12 @@ jobs:
       - name: Add up the parts and check the score
         run: node scripts/mutation-gate.mjs
 
+      # Also when the score is too low. pages.yml runs after this workflow and shows it in the README badge.
       - name: Upload the summary
-        id: summary
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && hashFiles('reports/mutation-summary.json') != '' }}
         uses: actions/upload-artifact@v7.0.2
         with:
           name: mutation-summary
           path: reports/mutation-summary.json
           if-no-files-found: error
           retention-days: 90
-
-      - name: Refresh the README badge
-        if: ${{ !cancelled() && steps.summary.outcome == 'success' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
