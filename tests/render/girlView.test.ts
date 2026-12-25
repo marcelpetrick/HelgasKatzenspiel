@@ -108,9 +108,16 @@ describe('the look of the girl', () => {
     expect(palette(scene)).toMatchSnapshot();
   });
 
-  it('leaves nothing behind when she changes her clothes', () => {
-    dress({ eyes: 'rund' }).view.dispose();
-    expect([scene.meshes.length, scene.transformNodes.length, scene.materials.length]).toEqual([0, 0, 0]);
+  it.each<Partial<GirlLook>>([
+    ...(['froh', 'rund', 'glitzer'] as const).map((eyes) => ({ eyes })),
+    ...(['zoepfe', 'zopf', 'pippi', 'kurz', 'lang', 'pferdeschwanz', 'dutt'] as const).map((hairStyle) => ({ hairStyle })),
+    ...(['laecheln', 'offen', 'katze'] as const).map((mouth) => ({ mouth })),
+    ...(['ears', 'band', 'flowers', 'bow', 'clip-star', 'clip-heart'] as const).map((style) => ({ hairAcc: { style, color: '#abcdef' } })),
+    ...(['pearl', 'heart', 'star'] as const).map((style) => ({ earrings: { style, color: '#abcdef' } })),
+    { freckles: true, nails: '#abcdef', pants: true, backpack: true },
+  ])('leaves nothing behind when she changes her clothes from %j', (choice) => {
+    dress(choice).view.dispose();
+    expect([scene.meshes.length, scene.transformNodes.length, scene.materials.map((m) => m.name)]).toEqual([0, 0, []]);
   });
 
   it.each<Look['hairStyle']>(['zoepfe', 'zopf', 'pippi', 'kurz', 'lang', 'pferdeschwanz', 'dutt'])('can have the hairstyle "%s"', (hairStyle) => {

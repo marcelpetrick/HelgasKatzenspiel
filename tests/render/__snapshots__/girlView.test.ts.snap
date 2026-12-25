@@ -134,6 +134,7 @@ exports[`the look of the girl > can have { eyes: 'glitzer' } 1`] = `
   "shine at 0.025 0.04 -0.05, box -0.037 -0.037 -0.037 to 0.038 0.038 0.038, 153 corners, girlEyeShine, casts",
   "shine2 at -0.03 -0.04 -0.05, box -0.015 -0.015 -0.015 to 0.015 0.015 0.015, 153 corners, girlEyeShine, casts",
   "lash at 0.1 0.09 -0.01, turned 0 0 0.6, box -0.025 -0.007 -0.01 to 0.025 0.008 0.01, 24 corners, girlEye, casts",
+  "girlEyeShine: #ffffff, glow #ffffff, shine #000000 32",
 ]
 `;
 
@@ -143,6 +144,7 @@ exports[`the look of the girl > can have { eyes: 'rund' } 1`] = `
   "shine at 0.025 0.04 -0.05, box -0.03 -0.03 -0.03 to 0.03 0.03 0.03, 153 corners, girlEyeShine, casts",
   "eyeBall at 0 0 0, scaled 0.85 1.15 0.5, box -0.085 -0.085 -0.085 to 0.085 0.085 0.085, 435 corners, girlEye, casts",
   "shine at 0.025 0.04 -0.05, box -0.03 -0.03 -0.03 to 0.03 0.03 0.03, 153 corners, girlEyeShine, casts",
+  "girlEyeShine: #ffffff, glow #ffffff, shine #000000 32",
 ]
 `;
 
@@ -380,7 +382,6 @@ exports[`the look of the girl > is a round-headed girl with a skirt and a magic 
   "girlSkirt: #222222, glow #030303, shine #333333 32",
   "girlShoes: #333333, glow #030303, shine #808080 32",
   "girlEye: #2a1a2e, glow #000000, shine #e6e6e6 32",
-  "girlEyeShine: #ffffff, glow #ffffff, shine #000000 32",
   "girlBlush: #ff9fb2, glow #4d3035, shine #000000 32",
   "mouthMat: #c2456a, glow #13070b, shine #1a1a1a 32",
   "wandMat: #ffffff, glow #4d4d4d, shine #808080 32",

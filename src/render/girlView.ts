@@ -78,7 +78,6 @@ export class GirlView {
     const skirt = material(scene, 'girlSkirt', look.skirt, 0.2, 0.1);
     const shoes = material(scene, 'girlShoes', look.shoes, 0.5, 0.05);
     const dark = material(scene, 'girlEye', '#2a1a2e', 0.9, 0);
-    const white = material(scene, 'girlEyeShine', '#ffffff', 0, 1);
     const blush = material(scene, 'girlBlush', '#ff9fb2', 0, 0.3);
     const lips = material(scene, 'mouthMat', '#c2456a', 0.1, 0.1);
     const add = (m: Mesh, mat: StandardMaterial, parent: TransformNode = this.body) => {
@@ -148,6 +147,8 @@ export class GirlView {
 
     // Eyes: round with a shine, big and sparkly with lashes, or happily closed.
     this.blinks = look.eyes !== 'froh';
+    // Only open eyes shine. A material that no part uses would stay behind when she changes her clothes.
+    let white: StandardMaterial | undefined;
     for (const side of [-1, 1]) {
       const eye = new TransformNode('eye', scene);
       eye.parent = head;
@@ -158,6 +159,7 @@ export class GirlView {
         closed.position.z = -0.01;
       } else {
         const big = look.eyes === 'glitzer' ? 1.25 : 1;
+        white ??= material(scene, 'girlEyeShine', '#ffffff', 0, 1);
         const ball = add(MeshBuilder.CreateSphere('eyeBall', { diameter: 0.17 * big, segments: 12 }, scene), dark, eye);
         ball.scaling.set(0.85, 1.15, 0.5);
         add(MeshBuilder.CreateSphere('shine', { diameter: 0.06 * big, segments: 6 }, scene), white, eye).position.set(0.025, 0.04, -0.05);
