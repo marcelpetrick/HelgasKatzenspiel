@@ -1,10 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import { BoundingInfo } from '@babylonjs/core/Culling/boundingInfo';
 import type { Scene } from '@babylonjs/core/scene';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
+import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
@@ -30,6 +32,7 @@ function vertexColored(scene: Scene, name: string): StandardMaterial {
 /** Sky, ground, hills, lake, trees, clouds and flowers. Returns a tick for the few moving parts. */
 export function buildLandscape(scene: Scene, addCaster: (m: Mesh) => void): (t: number) => void {
   const rng = createRng(42);
+  const plants: AbstractMesh[] = [];
 
   // Sky dome with a vertical gradient: deep blue on top, pale at the horizon.
   const sky = MeshBuilder.CreateSphere('sky', { diameter: 1200, segments: 24, sideOrientation: 1 }, scene);
@@ -143,6 +146,7 @@ export function buildLandscape(scene: Scene, addCaster: (m: Mesh) => void): (t: 
     const c = crown2.createInstance('c2');
     c.parent = root;
     c.position.y = 3.9;
+    plants.push(a, b, c);
     if (cast) for (const m of [a, b, c]) addCaster(m as unknown as Mesh);
   };
   // Between the shop and the beach there is a wood: trees stand much closer there.
@@ -155,8 +159,8 @@ export function buildLandscape(scene: Scene, addCaster: (m: Mesh) => void): (t: 
   for (let x = X0 - 40; x < BEACH_X; x += 2 + rng() * 4) tree(x, near(x) - 0.6, 20 + rng() * 5, 1 + rng() * 0.6, false);
   for (let x = X0 - 80; x < BEACH_X - 20; x += 3 + rng() * 5) tree(x, far(x) - 1, 72 + rng() * 8, 1.6 + rng() * 0.8, false);
 
-  buildBushes(scene, addCaster);
-  buildBeach(scene, addCaster, rng);
+  buildBushes(scene, addCaster, plants);
+  buildBeach(scene, addCaster, rng, plants);
 
   // Flowers dotted over the grass.
   const petals = ['#ff8fb8', '#ffd166', '#b69cff', '#ffffff', '#ff6b6b'].map((c, i) => {
@@ -172,6 +176,7 @@ export function buildLandscape(scene: Scene, addCaster: (m: Mesh) => void): (t: 
     const lift = z > 3 ? (z - 3) * 0.25 : 0;
     const f = petals[Math.floor(rng() * petals.length)].createInstance('f');
     f.position.set(x, groundY(x) + lift + 0.08, z);
+    plants.push(f);
   }
 
   // Bigger blossoms: five petals round a yellow heart, on a little green stem.
@@ -210,7 +215,10 @@ export function buildLandscape(scene: Scene, addCaster: (m: Mesh) => void): (t: 
     b.position.set(x, groundY(x) + lift - 0.02, z);
     b.scaling.setAll(0.8 + rng() * 0.7);
     b.rotation.y = (rng() - 0.5) * 0.8;
+    plants.push(b);
   }
+
+  bundlePlants(scene, plants);
 
   // Fluffy clouds drifting slowly.
   const cloudMat = material(scene, 'cloudMat', '#ffffff', 0, 0.55);
@@ -239,8 +247,50 @@ export function buildLandscape(scene: Scene, addCaster: (m: Mesh) => void): (t: 
   };
 }
 
+/** Width of a block along the path, and where the depth bands (meadow, near hill, far hill) end. */
+const BLOCK = 20;
+const BANDS = [15, 50];
+const PLANT = { plant: true };
+
+/**
+ * Fixes thousands of motionless plants in place and hands the scene only the blocks the camera can see.
+ * What is drawn stays the same; the scene no longer asks every flower of the world in every frame.
+ * A plant in a block can be hidden or removed, but one that moves or grows must not be handed in here.
+ */
+function bundlePlants(scene: Scene, plants: readonly AbstractMesh[]): void {
+  const blocks = new Map<string, { plants: AbstractMesh[]; min: Vector3; max: Vector3 }>();
+  for (const plant of plants) {
+    plant.freezeWorldMatrix();
+    plant.metadata = PLANT;
+    const { minimumWorld, maximumWorld, centerWorld } = plant.getBoundingInfo().boundingBox;
+    const band = BANDS.filter((z) => centerWorld.z > z).length;
+    const key = `${Math.floor(centerWorld.x / BLOCK)}/${band}`;
+    let block = blocks.get(key);
+    if (!block) {
+      block = { plants: [], min: minimumWorld.clone(), max: maximumWorld.clone() };
+      blocks.set(key, block);
+    }
+    block.plants.push(plant);
+    block.min.minimizeInPlace(minimumWorld);
+    block.max.maximizeInPlace(maximumWorld);
+  }
+  const fields = [...blocks.values()].map((b) => ({ plants: b.plants, bounds: new BoundingInfo(b.min, b.max) }));
+  const candidates = { data: [] as AbstractMesh[], length: 0 };
+  scene.getActiveMeshCandidates = () => {
+    const list = candidates.data;
+    let n = 0;
+    for (const mesh of scene.meshes) if (mesh.metadata !== PLANT) list[n++] = mesh;
+    for (const field of fields) {
+      if (!field.bounds.isInFrustum(scene.frustumPlanes)) continue;
+      for (const plant of field.plants) if (!plant.isDisposed()) list[n++] = plant;
+    }
+    list.length = candidates.length = n;
+    return candidates;
+  };
+}
+
 /** The hide-and-seek bushes: clusters of round green puffs in front of the path. */
-function buildBushes(scene: Scene, addCaster: (m: Mesh) => void): void {
+function buildBushes(scene: Scene, addCaster: (m: Mesh) => void, plants: AbstractMesh[]): void {
   const leaf = material(scene, 'bushMat', '#3f9f45', 0.1, 0.05);
   const leaf2 = material(scene, 'bushMat2', '#57b94d', 0.1, 0.06);
   const berry = material(scene, 'berryMat', '#ff5c8a', 0.3, 0.3);
@@ -260,18 +310,20 @@ function buildBushes(scene: Scene, addCaster: (m: Mesh) => void): void {
       puff.position.set(dx, dy, dz);
       puff.receiveShadows = true;
       addCaster(puff);
+      plants.push(puff);
     }
     for (let i = 0; i < 4; i++) {
       const bb = MeshBuilder.CreateSphere('berry', { diameter: 0.14, segments: 6 }, scene);
       bb.material = berry;
       bb.parent = root;
       bb.position.set(-0.6 + i * 0.4, 0.6 + (i % 2) * 0.5, -0.75);
+      plants.push(bb);
     }
   }
 }
 
 /** The beach at the far end: the sea, palm trees, a sunshade, a towel and starfish. */
-function buildBeach(scene: Scene, addCaster: (m: Mesh) => void, rng: () => number): void {
+function buildBeach(scene: Scene, addCaster: (m: Mesh) => void, rng: () => number, plants: AbstractMesh[]): void {
   const sea = MeshBuilder.CreateGround('sea', { width: 800, height: 700 }, scene);
   sea.position.set(SEA_X + 400 - 8, -0.35, 150);
   const seaMat = material(scene, 'seaMat', '#3fb6e0', 0.9, 0.15);
@@ -307,6 +359,7 @@ function buildBeach(scene: Scene, addCaster: (m: Mesh) => void, rng: () => numbe
       ring.position.copyFrom(top);
       ring.rotation.z = -lean;
       addCaster(ring);
+      plants.push(ring);
     }
     for (let f = 0; f < 7; f++) {
       const a = (f / 7) * Math.PI * 2;
@@ -317,12 +370,14 @@ function buildBeach(scene: Scene, addCaster: (m: Mesh) => void, rng: () => numbe
       frond.position.set(top.x + Math.cos(a) * 1.1, top.y + 0.2, Math.sin(a) * 1.1);
       frond.rotation.set(0, -a, -0.35);
       addCaster(frond);
+      plants.push(frond);
     }
     for (let n = 0; n < 3; n++) {
       const nut = MeshBuilder.CreateSphere('coconut', { diameter: 0.3, segments: 8 }, scene);
       nut.material = nutMat;
       nut.parent = palm;
       nut.position.set(top.x + (n - 1) * 0.2, top.y - 0.15, -0.15);
+      plants.push(nut);
     }
   }
 

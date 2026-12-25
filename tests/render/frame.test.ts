@@ -7,16 +7,17 @@
  */
 import '../support/canvas';
 import '../support/quiet';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import type { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
 import { Frustum } from '@babylonjs/core/Maths/math.frustum';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
-import { NullEngine } from '@babylonjs/core/Engines/nullEngine';
+import { NullEngine, NullEngineOptions } from '@babylonjs/core/Engines/nullEngine';
 import { Game } from '../../src/core/game';
 import { bounds, groundY, type Place } from '../../src/core/world';
 import { World } from '../../src/render/world';
 
+const screen = new NullEngineOptions();
 let engine: NullEngine;
 let game: Game;
 let world: World;
@@ -24,7 +25,7 @@ let world: World;
 let casting: readonly AbstractMesh[] = [];
 
 beforeAll(() => {
-  engine = new NullEngine();
+  engine = new NullEngine(screen);
   game = new Game(7, 6);
   world = new World(engine, game);
   const map = shadows().getShadowMap()!;
@@ -51,8 +52,9 @@ const PLACES: readonly [name: string, place: Place, x: number, y: number][] = [
   ['the cat shop', 'shop', 3012, 0],
 ];
 
-/** Puts the girl there, with some cats around her, and draws a frame. */
-function visit(place: Place, x: number, y: number): void {
+/** Puts the girl there, with some cats around her, and draws a frame in a window of that size. */
+function visit(place: Place, x: number, y: number, [width, height] = [1280, 720]): void {
+  Object.assign(screen, { renderWidth: width, renderHeight: height });
   Object.assign(game.girl, { place, x, y, z: 0, facing: 1 });
   game.cats.forEach((cat, i) => Object.assign(cat, { place, x: x - 6 + i * 2.5, y, z: 1, mood: 'sit' }));
   world.update(1, false);
@@ -83,6 +85,113 @@ function reachingTheMap(): AbstractMesh[] {
 }
 
 const names = (meshes: Iterable<AbstractMesh>) => [...meshes].map((m) => `${m.name} ${m.uniqueId}`);
+
+/** The meshes in the picture, as the scene chose them for the last frame. */
+function active(): AbstractMesh[] {
+  const { data, length } = world.scene.getActiveMeshes();
+  return data.slice(0, length);
+}
+
+describe('the picture', () => {
+  /**
+   * Asks every mesh of the whole scene. Babylon draws a mesh when the ball around it touches the picture; the ball is
+   * bigger than the mesh, so it can only be seen when the box around it does so too.
+   */
+  function expectNothingMissing(why = ''): void {
+    const { meshes, frustumPlanes } = world.scene;
+    const drawn = new Set(active());
+    const touching = new Set(meshes.filter((m) => m.isEnabled() && m.isVisible && m.isInFrustum(frustumPlanes)));
+    const seen = [...touching].filter((m) => m.getBoundingInfo().boundingBox.isInFrustum(frustumPlanes));
+    expect(names(seen.filter((m) => !drawn.has(m))), why).toEqual([]);
+    expect(names([...drawn].filter((m) => !touching.has(m))), why).toEqual([]);
+    expect(seen.length).toBeGreaterThan(50);
+  }
+  /** The meshes the scene asks in a frame whether they are in the picture. */
+  function candidates(): AbstractMesh[] {
+    const { data, length } = world.scene.getActiveMeshCandidates();
+    return data.slice(0, length);
+  }
+
+  afterEach(() => {
+    world.camera.fov = 0.72;
+  });
+
+  const WINDOWS: readonly [width: number, height: number][] = [
+    [1280, 720],
+    [390, 844],
+    [3440, 1440],
+    [5120, 600],
+    [300, 200],
+  ];
+
+  it.each(PLACES)('at %s has everything that can be seen, in every window', (_, place, x, y) => {
+    for (const window of WINDOWS) {
+      visit(place, x, y, window);
+      expect(world.scene.getEngine().getAspectRatio(world.camera)).toBeCloseTo(window[0] / window[1]);
+      expectNothingMissing(window.join(' x '));
+    }
+  });
+
+  it.each([0.2, 0.72, 1.4])('has everything that can be seen, whether near or far (angle %d)', (angle) => {
+    world.camera.fov = angle;
+    for (const x of [22, 385, 515]) {
+      visit('garden', x, 0);
+      expectNothingMissing();
+    }
+  });
+
+  it('keeps up when she flies along quickly', () => {
+    visit('garden', 330, 6);
+    for (let i = 0; i < 5; i++) {
+      game.girl.x += 30;
+      world.update(0.2, true);
+      world.render();
+      expectNothingMissing();
+    }
+  });
+
+  it('is chosen from a short list, not from all plants of the world', () => {
+    // Thousands of plants, and hundreds of other things.
+    const plants = world.scene.meshes.filter((m) => m.isWorldMatrixFrozen).length;
+    expect(plants).toBeGreaterThan(4000);
+    for (const [name, place, x, y] of PLACES) {
+      visit(place, x, y);
+      const asked = candidates();
+      expect(new Set(asked).size, name).toBe(asked.length);
+      const askedPlants = asked.filter((m) => m.isWorldMatrixFrozen).length;
+      expect(asked.length - askedPlants, name).toBe(world.scene.meshes.length - plants);
+      if (place === 'garden') expect(askedPlants, name).toBeLessThan(plants / 3);
+      else expect(askedPlants, name).toBe(0);
+    }
+  });
+
+  it('keeps only things still that never move, exactly where they were put', () => {
+    const still = world.scene.meshes.filter((m) => m.isWorldMatrixFrozen);
+    expect([...new Set(still.map((m) => m.name))].sort()).toEqual(['b', 'berry', 'bushPuff', 'c', 'c2', 'coconut', 'f', 'frond', 'palmRing', 't']);
+    const moved = still.filter((plant) => {
+      const before = plant.getWorldMatrix().clone();
+      plant.unfreezeWorldMatrix();
+      const after = plant.getWorldMatrix();
+      plant.freezeWorldMatrix();
+      return !after.equalsWithEpsilon(before, 1e-6);
+    });
+    expect(names(moved)).toEqual([]);
+  });
+
+  it('leaves out a plant that is hidden or taken away', () => {
+    visit('garden', 240, 0);
+    const [hidden, gone, ...others] = active().filter((m) => m.name === 'f');
+    expect(others.length).toBeGreaterThan(20);
+    hidden.setEnabled(false);
+    gone.dispose();
+    world.render();
+    expect(names(active().filter((m) => m.name === 'f'))).toEqual(names(others));
+    expect(candidates().includes(gone)).toBe(false);
+    hidden.setEnabled(true);
+    world.render();
+    expect(active().includes(hidden)).toBe(true);
+  });
+});
 
 describe('shadows', () => {
   /** Nothing that reaches the map is missing, and hardly anything else is drawn. */
@@ -121,7 +230,7 @@ describe('shadows', () => {
 
   it('also come from trees that are outside the picture themselves', () => {
     visit('garden', 385, 0);
-    const picture = new Set(world.scene.getActiveMeshes().data.slice(0, world.scene.getActiveMeshes().length));
+    const picture = new Set(active());
     const { direction } = world.scene.getLightByName('sun') as DirectionalLight;
     // Where the light that passes the tree meets the ground behind it.
     const shadowInPicture = casting.filter((mesh) => {
