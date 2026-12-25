@@ -215,6 +215,31 @@ MUTATION_SHARD=core-rules unshare --user --map-current-user --pid --fork --kill-
 npm run mutation:check       # after all parts: total score and gate
 ```
 
+### Speed
+
+[`scripts/perf.mjs`](scripts/perf.mjs) builds the game, plays it in headless Chromium and measures how much work a
+frame costs, how long loading takes and whether anything is left behind; `--help` explains every option and number.
+
+```sh
+node scripts/perf.mjs --scenario late --runs 5           # the largest game: 16 cats in the wood
+node scripts/perf.mjs --scenario start,play,late --headed --gpu   # with the real graphics card
+```
+
+Versions 0.19.17 to 0.19.20 mark the materials only once while loading, draw only the shadows and check only the
+plants near the girl, and let cats of one colour share their shapes. Before (0.19.16) and after, median of 5 runs:
+
+| Number                             | Start screen | 6 cats in the garden | 16 cats in the wood |
+| ---------------------------------- | ------------ | -------------------- | ------------------- |
+| Draw calls per frame               | 632 → 236    | 720 → 268            | 1043 → 264          |
+| Script CPU per frame, ms           | 13.6 → 8.3   | 16.2 → 9.4           | 18.1 → 11.2         |
+| Garbage per frame, KB              | 498 → 174    | 515 → 210            | 636 → 269           |
+| Main-thread CPU until playable, ms | 4089 → 2037  | 3472 → 1946          | 5061 → 2501         |
+| Memory, MB                         | 88.7 → 86.5  | 89.5 → 87.3          | 101 → 92            |
+
+They were measured on a busy Intel i9-12900H without a graphics card, so they say nothing about the frame rate on a real
+screen. The loading time of the 16 cats comes from a second series. The tests in
+[`tests/render/frame.test.ts`](tests/render/frame.test.ts) keep the lists short and check that nothing that can be seen is missing.
+
 Other single steps are `npm test`, `npm run lint`, `npm run typecheck`, `npm run e2e` and
 `npm run format` (auto-fix formatting).
 
@@ -225,6 +250,7 @@ Other single steps are `npm test`, `npm run lint`, `npm run typecheck`, `npm run
 | [`localPipeline.sh`](localPipeline.sh)                                      | the quality gate above; `--help` lists the stages                  |
 | [`scripts/docker-check.sh`](scripts/docker-check.sh) `[tag]`                | builds the image, starts it on a free port, checks page and bundle |
 | [`scripts/screenshot.mjs`](scripts/screenshot.mjs) `[url] [outDir]`         | retakes the README screenshots from a running game                 |
+| [`scripts/perf.mjs`](scripts/perf.mjs)                                      | measures the speed and memory of the game, see [Speed](#speed)     |
 | [`scripts/coverage-badges.mjs`](scripts/coverage-badges.mjs)                | writes the data of the coverage and mutation badges for Pages      |
 | [`scripts/mutation-gate.mjs`](scripts/mutation-gate.mjs)                    | adds up the mutation results and checks the 80% minimum            |
 | [`scripts/fetch-mutation-summary.sh`](scripts/fetch-mutation-summary.sh)    | gets the newest mutation score on `main` for the badge             |

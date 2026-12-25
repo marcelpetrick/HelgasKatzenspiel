@@ -31,6 +31,7 @@ npm run format       # Formatierung automatisch reparieren
 MUTATION_SHARD=core-rules npm run mutation  # ein Teil der Mutationstests, lokal nur mit unshare (siehe README)
 node scripts/screenshot.mjs [url]  # README-Screenshots neu aufnehmen
 scripts/docker-check.sh            # Docker-Image bauen und prüfen
+node scripts/perf.mjs --scenario late  # Tempo und Speicher messen (--help, Zahlen in der README)
 ```
 
 ## Aufbau
@@ -58,6 +59,10 @@ scripts/docker-check.sh            # Docker-Image bauen und prüfen
   die Chromium-Tests. Nur lokal (`./localPipeline.sh`) laufen die Firefox-Tests (Firefox bekommt auf
   dem Runner kein WebGL) und der Zwei-Tab-Test (zwei Spiele gleichzeitig dauern dort Minuten). Solche
   schweren Tests mit `process.env.CI` abschalten, nicht die Runner aufrüsten.
+
+Damit das Spiel schnell bleibt: Pflanzen stehen fest und liegen in Blöcken (`bundlePlants` in `landscape.ts`); was sich
+bewegt oder wächst, gehört nicht hinein. Katzen einer Farbe teilen sich Formen und Materialien (`cast` in `catView.ts`),
+also nie das Material einer einzelnen Katze ändern. Im Konstruktor von `World` darf nichts gezeichnet werden.
 
 Babylon immer per Deep-Import einbinden (`@babylonjs/core/…`), nie über das Paket-Root. Fehlende
 Seiteneffekte (z. B. `Meshes/instancedMesh`, `Lights/Shadows/shadowGeneratorSceneComponent`)
