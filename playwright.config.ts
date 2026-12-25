@@ -14,7 +14,10 @@ const FIREFOX = {
 
 export default defineConfig({
   testDir: 'e2e',
-  timeout: 120_000,
+  // Enough for three starts of the game, see START in e2e/support.ts.
+  timeout: 360_000,
+  // Playwright's own five seconds are too short on a busy computer.
+  expect: { timeout: 30_000 },
   fullyParallel: false,
   workers: 1,
   retries: 1,

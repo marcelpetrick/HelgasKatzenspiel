@@ -4,7 +4,7 @@
 // Runs in Chromium and, locally, in Firefox (see playwright.config.ts): the game has to keep itself in both.
 
 import { expect, type Page, test } from '@playwright/test';
-import { open, press, reload, running, start, stopLoop } from './support';
+import { open, press, reload, running, START, start, stopLoop } from './support';
 
 const KEY = 'helgas-katzenspiel/save';
 const saved = (page: Page) => page.evaluate((key) => localStorage.getItem(key) ?? '', KEY);
@@ -64,7 +64,7 @@ test('"Neues Spiel" in the game starts over and does not bring the old game back
   page.once('dialog', (d) => void d.accept());
   await page.getByRole('button', { name: 'Neues Spiel' }).click();
   // The page reloads and builds the whole scene again, which takes a while with software WebGL on CI.
-  await expect(page.getByRole('button', { name: 'Los geht’s!' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('button', { name: 'Los geht’s!' })).toBeVisible({ timeout: START });
   const state = await page.evaluate((key) => {
     const { game } = window.__katzen.app;
     return { saved: localStorage.getItem(key), names: game.cats.map((c) => c.name), money: game.money };
@@ -85,7 +85,7 @@ test('the title screen New Game button works with Enter', async ({ page }) => {
   await fresh.focus();
   page.once('dialog', (d) => void d.accept());
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('button', { name: 'Los geht’s!' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('button', { name: 'Los geht’s!' })).toBeVisible({ timeout: START });
   expect(await page.evaluate(() => window.__katzen.app.game.cats[0].name)).not.toBe('Wolke');
   expect(errors).toEqual([]);
 });

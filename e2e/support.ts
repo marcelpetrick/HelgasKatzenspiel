@@ -13,6 +13,12 @@ declare global {
   }
 }
 
+/**
+ * The time one start of the game may take. Building the scene and drawing the first pictures took more than
+ * 60 s on a busy computer without a graphics card. The limit only decides how long a broken game may hang.
+ */
+export const START = 120_000;
+
 /** What the browser reported, only to explain a game that did not start. */
 const logs = new WeakMap<Page, string[]>();
 
@@ -67,7 +73,7 @@ async function holdClock(page: Page): Promise<void> {
 export async function running(page: Page): Promise<void> {
   try {
     // A game without WebGL never starts, so give up before the test timeout does.
-    await page.waitForFunction(() => Reflect.has(window, '__katzen') && window.__katzen.app.engine.frameId > 5, undefined, { timeout: 60_000 });
+    await page.waitForFunction(() => Reflect.has(window, '__katzen') && window.__katzen.app.engine.frameId > 5, undefined, { timeout: START });
   } catch (e) {
     // Without this a missing WebGL only shows up as "__katzen is undefined".
     throw new Error(`the game did not start: ${String(e)}\nbrowser said: ${(logs.get(page) ?? []).join(' | ') || 'nothing'}`, { cause: e });
