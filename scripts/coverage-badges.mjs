@@ -1,25 +1,43 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+/**
+ * Writes the data of the README badges (line coverage, branch coverage, mutation score) into dist/coverage.
+ * Needs the report of `npm run coverage:all`. The mutation summary comes from the Mutation workflow; without
+ * one the badge says so instead of showing a number.
+ */
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const reportPath = 'coverage/whole-game/coverage-summary.json';
+const mutationPath = 'reports/mutation-summary.json';
 const outputPath = 'dist/coverage';
 const { total } = JSON.parse(await readFile(reportPath, 'utf8'));
+const mutation = existsSync(mutationPath) ? JSON.parse(await readFile(mutationPath, 'utf8')) : null;
+
+/** The share as a percentage, rounded down so a badge never shows more than was measured. */
+function share(name, count, all) {
+  if (!Number.isInteger(count) || !Number.isInteger(all) || all <= 0 || count < 0 || count > all) {
+    throw new Error(`Invalid counts for ${name}`);
+  }
+  return `${(Math.floor((count * 10_000) / all) / 100).toFixed(2)}%`;
+}
+
+async function writeBadge(file, label, message, color) {
+  await writeFile(`${outputPath}/${file}.json`, JSON.stringify({ schemaVersion: 1, label, message, color }) + '\n');
+}
 
 await mkdir(outputPath, { recursive: true });
 for (const metric of ['lines', 'branches']) {
   const { covered, total: count } = total[metric];
-  if (!Number.isInteger(covered) || !Number.isInteger(count) || count <= 0 || covered < 0 || covered > count) {
-    throw new Error(`Invalid coverage counts for ${metric}`);
-  }
-  const measured = Math.floor((covered * 10_000) / count) / 100;
-  const badge = {
-    schemaVersion: 1,
-    label: `${metric === 'lines' ? 'line' : 'branch'} coverage`,
-    message: `${measured.toFixed(2)}%`,
-    color: covered * 100 >= count * 99 ? 'brightgreen' : 'red',
-  };
-  await writeFile(`${outputPath}/${metric}.json`, JSON.stringify(badge) + '\n');
+  const label = `${metric === 'lines' ? 'line' : 'branch'} coverage`;
+  await writeBadge(metric, label, share(label, covered, count), covered * 100 >= count * 99 ? 'brightgreen' : 'red');
 }
-await writeFile(`${outputPath}/summary.json`, JSON.stringify({ total }) + '\n');
+if (mutation) {
+  const { killed, eligible, minimum } = mutation;
+  const message = share('mutation score', killed, eligible);
+  await writeBadge('mutation', 'mutation score', message, killed * 100 >= eligible * minimum ? 'brightgreen' : 'red');
+} else {
+  await writeBadge('mutation', 'mutation score', 'not measured yet', 'lightgrey');
+}
+await writeFile(`${outputPath}/summary.json`, JSON.stringify({ total, mutation }) + '\n');

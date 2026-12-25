@@ -5,5 +5,8 @@ node_modules
 test-results
 playwright-report
 coverage
+reports
+.stryker-tmp
+.vitest
 package-lock.json
 LICENSE

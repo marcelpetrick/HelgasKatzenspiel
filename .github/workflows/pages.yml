@@ -12,6 +12,8 @@ on:
 
 permissions:
   contents: read
+  # Read the result of the Mutation workflow for its badge.
+  actions: read
   pages: write
   id-token: write
 
@@ -47,10 +49,23 @@ jobs:
       - name: Install Chromium for coverage
         run: npx playwright install --with-deps chromium
 
-      - name: Measure coverage and prepare README badges
+      - name: Measure coverage
+        run: npm run coverage:all
+
+      # The Mutation workflow is slow, so the site does not wait for it: take its newest result here. That
+      # workflow starts this one again when it is done. Without any result the badge says "not measured yet".
+      - name: Fetch the newest mutation result
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          npm run coverage:all
-          node scripts/coverage-badges.mjs
+          runs="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow mutation.yml --branch main --status completed \
+            --limit 20 --json databaseId --jq '.[].databaseId')" || runs=""
+          for run in $runs; do
+            if gh run download "$run" --repo "$GITHUB_REPOSITORY" --name mutation-summary --dir reports; then break; fi
+          done
+
+      - name: Prepare README badges
+        run: node scripts/coverage-badges.mjs
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5.0.1

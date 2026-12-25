@@ -40,3 +40,14 @@
 - **Impact:** Development tooling only. The override preserves current Markdown linting.
 - **Next review:** Remove the override once `micromark-extension-math` allows a patched version
   and a fresh install and audit pass.
+
+## HK-DEP-04 · Stryker dependencies
+
+- **Status:** Mitigated with scoped overrides to minimatch 11.0.23 and qs 6.17.2.
+- **Evidence:** `@stryker-mutator/core` 10.2.0, the newest release, uses minimatch `~10.2.4`, affected by
+  [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) and
+  [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4). Its `typed-rest-client` 2.3.1
+  pins qs 6.15.1, affected by [GHSA-q8mj-m7cp-5q26](https://github.com/advisories/GHSA-q8mj-m7cp-5q26) and
+  three more advisories. npm audit passes with the overrides.
+- **Impact:** Development tooling only; the game does not contain these packages.
+- **Next review:** Remove the overrides once a Stryker release resolves patched versions by itself.

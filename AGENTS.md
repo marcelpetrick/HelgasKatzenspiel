@@ -28,6 +28,7 @@ npm run dev          # Dev-Server, http://localhost:5273 (eigener Port, strictPo
 npm test             # nur Unit-Tests (Vitest)
 npm run e2e          # nur Browser-Tests (Playwright)
 npm run format       # Formatierung automatisch reparieren
+MUTATION_SHARD=core-rules npm run mutation  # ein Teil der Mutationstests, lokal nur mit unshare (siehe README)
 node scripts/screenshot.mjs [url]  # README-Screenshots neu aufnehmen
 scripts/docker-check.sh            # Docker-Image bauen und prüfen
 ```
@@ -66,6 +67,8 @@ explizit importieren.
 - Vor jedem Commit: `./localPipeline.sh` muss grün sein (GitHub Actions führt dasselbe aus).
 - Zeilen- und Zweigabdeckung ≥ 99 %, für `src/core` allein und für ganz `src/` (`npm run coverage:check`,
   auf GitHub Pflicht); neue Regeln gehören nach `src/core` und bekommen Tests.
+- Mutationstests ≥ 80 % für ganz `src/` (`mutation.yml`, bei jedem Push auf `main`). Neue Dateien in `src/`
+  in `scripts/mutation-shards.mjs` eintragen.
 - Neue Dateien bekommen den SPDX-Header (GPL-3.0-or-later, Marcel Petrick).
 - Pushen nach `main` ist erlaubt, wenn die Pipeline grün ist. Releases entstehen über Tags `vX.Y.Z`
   (Workflow `release.yml`); erst nach einem erfolgreichen Release landet

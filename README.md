@@ -14,6 +14,7 @@
 [![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![Line coverage](https://img.shields.io/endpoint?url=https://marcelpetrick.github.io/HelgasKatzenspiel/coverage/lines.json)](https://marcelpetrick.github.io/HelgasKatzenspiel/coverage/summary.json)
 [![Branch coverage](https://img.shields.io/endpoint?url=https://marcelpetrick.github.io/HelgasKatzenspiel/coverage/branches.json)](https://marcelpetrick.github.io/HelgasKatzenspiel/coverage/summary.json)
+[![Mutation score](https://img.shields.io/endpoint?url=https://marcelpetrick.github.io/HelgasKatzenspiel/coverage/mutation.json)](https://github.com/marcelpetrick/HelgasKatzenspiel/actions/workflows/mutation.yml)
 [![Babylon.js](https://img.shields.io/github/package-json/dependency-version/marcelpetrick/HelgasKatzenspiel/@babylonjs/core?label=Babylon.js&color=bb464b)](https://www.babylonjs.com/)
 [![TypeScript](https://img.shields.io/github/package-json/dependency-version/marcelpetrick/HelgasKatzenspiel/dev/typescript?label=TypeScript&logo=typescript&logoColor=white&color=3178c6)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/github/package-json/dependency-version/marcelpetrick/HelgasKatzenspiel/dev/vite?label=Vite&logo=vite&logoColor=white&color=646cff)](https://vite.dev/)
@@ -178,7 +179,8 @@ GitHub Pages uses **GitHub Actions** as its publishing source.
 
 GitHub Actions runs the same script: [`ci.yml`](.github/workflows/ci.yml) on every push,
 [`docker.yml`](.github/workflows/docker.yml) builds and checks the image, and
-[`pages.yml`](.github/workflows/pages.yml) publishes the playable site. Tags are handled by
+[`pages.yml`](.github/workflows/pages.yml) publishes the playable site.
+[`mutation.yml`](.github/workflows/mutation.yml) runs the mutation tests below. Tags are handled by
 [`release.yml`](.github/workflows/release.yml), which makes the release and then publishes the image.
 
 `npm run coverage` measures the game rules. `npm run coverage:all` produces an LCOV report and a
@@ -186,6 +188,25 @@ JSON summary for all production TypeScript in `coverage/whole-game/`. `npm run c
 also checks the 99% line and branch targets. CI and the release workflow require both targets via
 `./localPipeline.sh --coverage-gate`. The README coverage badges display the measured results
 published by the Pages workflow.
+
+### Mutation tests
+
+[Stryker](https://stryker-mutator.io/) changes the code in `src/` in thousands of small ways and checks that
+a test notices each change. This takes long, so it is not part of the local pipeline. On every push to
+`main`, [`mutation.yml`](.github/workflows/mutation.yml) runs the parts listed in
+[`scripts/mutation-shards.mjs`](scripts/mutation-shards.mjs) and
+[`scripts/mutation-gate.mjs`](scripts/mutation-gate.mjs) adds up their raw counts. The workflow fails when
+fewer than 80% of all changes are noticed. A timeout is reported on its own and does not count as noticed.
+Then the Pages workflow runs again and updates the badge.
+
+A changed program can do unexpected things, so on your own computer run it in its own process namespace
+(Linux). One part at a time:
+
+```sh
+MUTATION_SHARD=core-rules unshare --user --map-current-user --pid --fork --kill-child --mount-proc \
+  npm run mutation           # result in reports/mutation/core-rules.json
+npm run mutation:check       # after all parts: total score and gate
+```
 
 Other single steps are `npm test`, `npm run lint`, `npm run typecheck`, `npm run e2e` and
 `npm run format` (auto-fix formatting).
@@ -197,6 +218,8 @@ Other single steps are `npm test`, `npm run lint`, `npm run typecheck`, `npm run
 | [`localPipeline.sh`](localPipeline.sh)                              | the quality gate above; `--help` lists the stages                  |
 | [`scripts/docker-check.sh`](scripts/docker-check.sh) `[tag]`        | builds the image, starts it on a free port, checks page and bundle |
 | [`scripts/screenshot.mjs`](scripts/screenshot.mjs) `[url] [outDir]` | retakes the README screenshots from a running game                 |
+| [`scripts/coverage-badges.mjs`](scripts/coverage-badges.mjs)        | writes the data of the coverage and mutation badges for Pages      |
+| [`scripts/mutation-gate.mjs`](scripts/mutation-gate.mjs)            | adds up the mutation results and checks the 80% minimum            |
 
 ## Project layout
 
