@@ -6,8 +6,8 @@
 ## HK-DEP-01 · TypeScript 7
 
 - **Status:** Open. Keep TypeScript 6.0.3 until the lint toolchain declares TypeScript 7 support.
-- **Evidence:** TypeScript 7.0.2 is available. The runtime TypeScript peer range of
-  `typescript-eslint` 8.75.0 is `>=4.8.4 <6.1.0`.
+- **Evidence:** Rechecked on 2026-12-25. TypeScript 7.1.2 is available. The runtime TypeScript peer
+  range of `typescript-eslint` 8.77.0, the newest release, is still `>=4.8.4 <6.1.0`.
 - **Impact:** Development tooling. Installing with a forced peer dependency could undermine
   type-aware linting. npm audit found no vulnerability in the retained compiler.
 - **Next review:** Check the peer range at the next `typescript-eslint` release, then run the
@@ -17,10 +17,15 @@
 
 - **Status:** Open. Keep `typescript-eslint` 8.72.2 with the patched minimatch override.
 - **Evidence:** Versions 8.73.0, 8.74.0, and 8.75.0 each reported 55
-  `no-unsafe-class-instance-assignment` errors for Babylon.js materials. TypeScript accepts
-  the assignments. The local factory calls Babylon.js material constructors.
+  `no-unsafe-class-instance-assignment` errors for Babylon.js materials. Rechecked on 2026-12-25:
+  8.77.0 with Babylon.js 9.40.0 still reports the same 55, plus one `no-unnecessary-type-assertion`
+  in `src/core/game.ts`. TypeScript accepts the assignments, and the local factory calls Babylon.js
+  material constructors. Likely cause: Babylon.js declares `StandardMaterial` on top of a mixin whose
+  type is an intersection, and the rule looks for the base class `Material` only through classes and
+  interfaces.
 - **Impact:** Development tooling. Forcing the update would break lint. The retained lint
-  version keeps the rule enabled and npm audit passes with minimatch 11.0.12.
+  version keeps the rule enabled and npm audit passes with minimatch 11.0.23. Without the override,
+  8.72.2 resolves the vulnerable minimatch 10.2.6.
 - **Next review:** Retest with the next lint or Babylon.js release and remove the override
   once the installed dependency tree resolves a patched minimatch without it.
 
@@ -29,7 +34,9 @@
 - **Status:** Mitigated with a scoped override to KaTeX 0.19.1.
 - **Evidence:** `micromark-extension-math` 3.1.0 declares `katex: ^0.16.0`. That range
   selects a version affected by [GHSA-238p-pmpm-9mq7](https://github.com/advisories/GHSA-238p-pmpm-9mq7).
-  Markdown lint and npm audit pass with the patched version.
+  Markdown lint and npm audit pass with the patched version. Rechecked on 2026-12-25:
+  `micromark-extension-math` 3.1.0 is still the newest release and `markdownlint-cli2` 0.25.0 still
+  uses it. Without the override a fresh install resolves the affected KaTeX 0.16.47.
 - **Impact:** Development tooling only. The override preserves current Markdown linting.
 - **Next review:** Remove the override once `micromark-extension-math` allows a patched version
   and a fresh install and audit pass.
