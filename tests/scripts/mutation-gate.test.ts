@@ -61,10 +61,11 @@ const first = PARTS[0];
 
 describe('the mutation gate', () => {
   it('adds up all parts, and passes at exactly 80%', () => {
-    const missed = FILES.length / 4;
-    report(first, { Survived: missed });
+    // One killed mutant in each file and a few more, so that exactly four are killed for each one that is missed.
+    const missed = Math.ceil(FILES.length / 4);
+    report(first, { Killed: 4 * missed - FILES.length, Survived: missed });
     const { status, output } = gate();
-    expect(output).toContain(`Mutation score 80.00% (${FILES.length} of ${FILES.length + missed} killed), minimum 80%`);
+    expect(output).toContain(`Mutation score 80.00% (${4 * missed} of ${5 * missed} killed), minimum 80%`);
     expect(status).toBe(0);
     expect(badge()).toEqual({ schemaVersion: 1, label: 'mutation score', message: '80.00%', color: 'brightgreen' });
   });
