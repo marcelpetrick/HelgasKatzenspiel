@@ -15,7 +15,6 @@ import type { Color3 } from '@babylonjs/core/Maths/math.color';
 import type { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import { InstancedMesh } from '@babylonjs/core/Meshes/instancedMesh';
-import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Node } from '@babylonjs/core/node';
 import { Scene } from '@babylonjs/core/scene';
@@ -31,7 +30,7 @@ export function newScene(): Scene {
 /** Collects the meshes that cast a shadow; `look` marks them. */
 export class Shadows {
   readonly casters = new Set<Node>();
-  readonly add = (mesh: Mesh): void => {
+  readonly add = (mesh: AbstractMesh): void => {
     this.casters.add(mesh);
   };
 }

@@ -14,7 +14,6 @@ import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
 import { Frustum } from '@babylonjs/core/Maths/math.frustum';
 import { Matrix, Vector3 } from '@babylonjs/core/Maths/math.vector';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
-import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { DefaultRenderingPipeline } from '@babylonjs/core/PostProcesses/RenderPipeline/Pipelines/defaultRenderingPipeline';
 import type { Game, GameEvent } from '../core/game';
 import { bounds, SPOTS } from '../core/world';
@@ -71,7 +70,7 @@ export class World {
   private readonly sun: DirectionalLight;
   private readonly hemi: HemisphericLight;
   private readonly pipeline: DefaultRenderingPipeline;
-  private readonly addCaster: (m: Mesh) => void;
+  private readonly addCaster: (m: AbstractMesh) => void;
   private readonly props: Props;
   private trailIn = 0;
   private sparkleIn = 0;
@@ -118,7 +117,7 @@ export class World {
       shadows.filteringQuality = ShadowGenerator.QUALITY_MEDIUM;
       shadows.darkness = 0.35;
       shadows.normalBias = 0.02;
-      this.addCaster = (m: Mesh) => {
+      this.addCaster = (m: AbstractMesh) => {
         shadows.addShadowCaster(m, false);
       };
       skipDistantCasters(shadows);

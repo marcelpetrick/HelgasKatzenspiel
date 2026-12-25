@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { InstancedMesh } from '@babylonjs/core/Meshes/instancedMesh';
 import type { Scene } from '@babylonjs/core/scene';
 import { short } from '../support/canvas';
 import { all, look, newScene, only, palette, Shadows, xyz } from '../support/stage';
@@ -51,6 +52,85 @@ describe('a cat', () => {
     expect(view.coat).toBe('dreifarbig');
     expect(look([view.root], shadows)).toMatchSnapshot();
     expect(palette(scene)).toMatchSnapshot();
+  });
+
+  it('takes every part from a hidden mould, which cats of the same coat share', () => {
+    const first = new CatView(scene, newCat({ coat: 'dreifarbig' }), vi.fn());
+    const moulds = () => scene.meshes.filter((m) => m.name.startsWith('mould-'));
+    const shapes = look(moulds());
+    expect(shapes).toMatchSnapshot();
+    const second = new CatView(scene, newCat({ coat: 'dreifarbig' }), vi.fn());
+    expect(look(moulds())).toEqual(shapes);
+    first.dispose();
+    expect(look(moulds())).toEqual(shapes);
+    second.dispose();
+    expect(scene.meshes).toHaveLength(0);
+  });
+
+  it('keeps its own size, pose and open eyes when it shares the moulds with another cat', () => {
+    const big = newCat({ size: 1.3 });
+    const kitten = newCat({ id: 2, growth: 0.45, mood: 'happy' });
+    const [first, second] = [big, kitten].map((cat) => new CatView(scene, cat, vi.fn()));
+    first.update(big, 0.1, 1);
+    second.update(kitten, 0.1, 1);
+    const eyes = (view: CatView) => view.root.getChildMeshes().flatMap((m) => (['iris', 'pupil'].includes(m.name) ? [m.scaling.y] : []));
+    expect(eyes(first)).toEqual([1.1, 1.3, 1.1, 1.3]);
+    expect(eyes(second)).toEqual([0.25, 0.25, 0.25, 0.25]);
+    /** How big an ear and all the beads of the tail are in the world. */
+    const sizes = (view: CatView) => {
+      for (const node of [view.root, ...view.root.getDescendants()]) (node as typeof view.root).computeWorldMatrix(true);
+      const parts = view.root.getChildMeshes().filter((m) => ['catEar', 'tailBead'].includes(m.name));
+      return parts.map((m) => Math.cbrt(m.getWorldMatrix().determinant()));
+    };
+    const beads = [0, 1, 2, 3, 4, 5, 6].map((i) => (0.17 - i * 0.008) / 0.17);
+    const expected = (size: number) => [...beads, 1, 1].map((part) => expect.closeTo(part * size * 1.05, 5) as number);
+    expect(sizes(first)).toEqual(expected(1.3));
+    expect(sizes(second)).toEqual(expected(0.45));
+  });
+
+  it('is lit properly although its parts are stretched unevenly', () => {
+    // The shader takes this from the mould, not from the part itself.
+    const view = new CatView(scene, newCat(), vi.fn());
+    const sources = view.root.getChildMeshes().map((m) => (m as InstancedMesh).sourceMesh);
+    for (const mould of sources) mould.computeWorldMatrix(true);
+    expect(sources.every((mould) => mould.nonUniformScaling && !mould.isVisible && !mould.isPickable)).toBe(true);
+  });
+
+  it.each([
+    [
+      'one after the other',
+      (views: CatView[]) => {
+        for (const view of views) view.dispose();
+      },
+    ],
+    [
+      'the last one first',
+      (views: CatView[]) => {
+        for (const view of views.reverse()) view.dispose();
+      },
+    ],
+    [
+      'all at once',
+      () => {
+        scene.dispose();
+      },
+    ],
+  ])('leaves nothing behind when cats of many colours go %s', (_, leave) => {
+    const coats = ['grau', 'dreifarbig', 'grau', 'lila', 'orange', 'dreifarbig'];
+    const views = coats.map((coat, i) => new CatView(scene, newCat({ id: i, coat, size: 0.8 + i * 0.1 }), vi.fn()));
+    const kinds = scene.geometries.length;
+    // Six cats need as many shapes as the four colours do.
+    expect(kinds).toBe(scene.meshes.filter((m) => m.name.startsWith('mould-')).length);
+    expect(kinds).toBeLessThan(4 * 20);
+    leave(views);
+    expect([scene.meshes.length, scene.transformNodes.length, scene.materials.length, scene.geometries.length]).toEqual([0, 0, 0, 0]);
+  });
+
+  it('gets new moulds when a cat of the same colour comes back later', () => {
+    new CatView(scene, newCat({ coat: 'lila' }), vi.fn()).dispose();
+    const view = new CatView(scene, newCat({ coat: 'lila' }), vi.fn());
+    const parts = view.root.getChildMeshes() as unknown as InstancedMesh[];
+    expect(parts.every((part) => scene.meshes.includes(part.sourceMesh))).toBe(true);
   });
 
   it('has spots only when its coat has some, and leaves nothing behind when it goes', () => {

@@ -30,7 +30,7 @@ function vertexColored(scene: Scene, name: string): StandardMaterial {
 }
 
 /** Sky, ground, hills, lake, trees, clouds and flowers. Returns a tick for the few moving parts. */
-export function buildLandscape(scene: Scene, addCaster: (m: Mesh) => void): (t: number) => void {
+export function buildLandscape(scene: Scene, addCaster: (m: AbstractMesh) => void): (t: number) => void {
   const rng = createRng(42);
   const plants: AbstractMesh[] = [];
 
@@ -147,7 +147,7 @@ export function buildLandscape(scene: Scene, addCaster: (m: Mesh) => void): (t: 
     c.parent = root;
     c.position.y = 3.9;
     plants.push(a, b, c);
-    if (cast) for (const m of [a, b, c]) addCaster(m as unknown as Mesh);
+    if (cast) for (const m of [a, b, c]) addCaster(m);
   };
   // Between the shop and the beach there is a wood: trees stand much closer there.
   const forest = (x: number) => x > 320 && x < 450;
@@ -290,7 +290,7 @@ function bundlePlants(scene: Scene, plants: readonly AbstractMesh[]): void {
 }
 
 /** The hide-and-seek bushes: clusters of round green puffs in front of the path. */
-function buildBushes(scene: Scene, addCaster: (m: Mesh) => void, plants: AbstractMesh[]): void {
+function buildBushes(scene: Scene, addCaster: (m: AbstractMesh) => void, plants: AbstractMesh[]): void {
   const leaf = material(scene, 'bushMat', '#3f9f45', 0.1, 0.05);
   const leaf2 = material(scene, 'bushMat2', '#57b94d', 0.1, 0.06);
   const berry = material(scene, 'berryMat', '#ff5c8a', 0.3, 0.3);
@@ -323,7 +323,7 @@ function buildBushes(scene: Scene, addCaster: (m: Mesh) => void, plants: Abstrac
 }
 
 /** The beach at the far end: the sea, palm trees, a sunshade, a towel and starfish. */
-function buildBeach(scene: Scene, addCaster: (m: Mesh) => void, rng: () => number, plants: AbstractMesh[]): void {
+function buildBeach(scene: Scene, addCaster: (m: AbstractMesh) => void, rng: () => number, plants: AbstractMesh[]): void {
   const sea = MeshBuilder.CreateGround('sea', { width: 800, height: 700 }, scene);
   sea.position.set(SEA_X + 400 - 8, -0.35, 150);
   const seaMat = material(scene, 'seaMat', '#3fb6e0', 0.9, 0.15);

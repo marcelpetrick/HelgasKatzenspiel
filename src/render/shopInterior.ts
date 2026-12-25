@@ -3,6 +3,7 @@
 
 import type { Scene } from '@babylonjs/core/scene';
 import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
+import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
@@ -26,7 +27,7 @@ export interface ShopInterior {
 }
 
 /** Inside the cat shop: four shelves, one per page of the shop menu, a door, and a cat at the till. */
-export function buildShopInterior(scene: Scene, addCaster: (m: Mesh) => void): ShopInterior {
+export function buildShopInterior(scene: Scene, addCaster: (m: AbstractMesh) => void): ShopInterior {
   const root = new TransformNode('shopInterior', scene);
   const put = (m: Mesh, mat: StandardMaterial, x: number, y: number, z: number, cast = true) => {
     m.material = mat;

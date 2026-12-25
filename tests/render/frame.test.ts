@@ -12,6 +12,7 @@ import type { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
 import { Frustum } from '@babylonjs/core/Maths/math.frustum';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
+import type { InstancedMesh } from '@babylonjs/core/Meshes/instancedMesh';
 import { NullEngine, NullEngineOptions } from '@babylonjs/core/Engines/nullEngine';
 import { Game } from '../../src/core/game';
 import { bounds, groundY, type Place } from '../../src/core/world';
@@ -56,7 +57,7 @@ const PLACES: readonly [name: string, place: Place, x: number, y: number][] = [
 function visit(place: Place, x: number, y: number, [width, height] = [1280, 720]): void {
   Object.assign(screen, { renderWidth: width, renderHeight: height });
   Object.assign(game.girl, { place, x, y, z: 0, facing: 1 });
-  game.cats.forEach((cat, i) => Object.assign(cat, { place, x: x - 6 + i * 2.5, y, z: 1, mood: 'sit' }));
+  game.cats.forEach((cat, i) => Object.assign(cat, { place, x: x - 6 + (i % 6) * 2.5, y, z: 1, mood: 'sit' }));
   world.update(1, false);
   world.render();
 }
@@ -190,6 +191,60 @@ describe('the picture', () => {
     hidden.setEnabled(true);
     world.render();
     expect(active().includes(hidden)).toBe(true);
+  });
+});
+
+describe('many cats', () => {
+  /** Everything that costs memory or time, also what the shadow map keeps. */
+  const counts = () => {
+    const { meshes, transformNodes, materials, geometries } = world.scene;
+    return [meshes, transformNodes, materials, geometries, casters()].map((list) => list.length);
+  };
+  /** Draw calls for the picture: all copies of one shape are drawn at once. */
+  const draws = () => new Set(active().map((m) => (m.isAnInstance ? (m as InstancedMesh).sourceMesh : m))).size;
+
+  it('of the same colour cost no more shapes and draw calls than one, and leave nothing behind', () => {
+    const own = [...game.cats];
+    for (const cat of own) cat.coat = 'grau';
+    world.syncCats();
+    visit('garden', 385, 0);
+    const [before, drawsBefore] = [counts(), draws()];
+    for (let i = 0; i < 10; i++) game.cats.push({ ...own[0], id: 900 + i, size: 0.7 + i * 0.05 });
+    world.syncCats();
+    visit('garden', 385, 0);
+    const [, , materials, geometries, casting] = counts();
+    expect([materials, geometries, casting]).toEqual([before[2], before[3], before[4] + 20]);
+    expect(active().filter((m) => m.name === 'catSkull')).toHaveLength(16);
+    expect(draws()).toBe(drawsBefore);
+    game.cats.splice(own.length);
+    world.syncCats();
+    expect(counts()).toEqual(before);
+  });
+
+  it('may change their colours again and again without leaving anything behind', () => {
+    const paint = (coats: string[]) => {
+      game.cats.forEach((cat, i) => (cat.coat = coats[i % coats.length]));
+      world.syncCats();
+      world.render();
+      return counts();
+    };
+    const before = paint(['grau', 'lila', 'dreifarbig']);
+    paint(['orange', 'grau']);
+    paint(['dreifarbig']);
+    expect(paint(['grau', 'lila', 'dreifarbig'])).toEqual(before);
+  });
+
+  it('are seen and have a shadow in the backpack and in her arms too', () => {
+    visit('garden', 240, 0);
+    const [a, b, c, d] = game.cats;
+    for (const cat of [a, b, c]) cat.mood = 'backpack';
+    d.mood = 'carried';
+    game.girl.backpack = [a.id, b.id, c.id];
+    for (const cat of [a, b, c, d]) Object.assign(cat, { x: 240, y: 0, z: 0 });
+    world.update(0.1, false);
+    world.render();
+    for (const meshes of [active(), casting]) expect(meshes.filter((m) => m.name === 'catSkull')).toHaveLength(game.cats.length);
+    game.girl.backpack = [];
   });
 });
 
