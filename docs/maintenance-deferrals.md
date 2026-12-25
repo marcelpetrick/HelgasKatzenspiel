@@ -51,3 +51,18 @@
   three more advisories. npm audit passes with the overrides.
 - **Impact:** Development tooling only; the game does not contain these packages.
 - **Next review:** Remove the overrides once a Stryker release resolves patched versions by itself.
+
+## HK-BROWSER-05 · Missing ground and houses in Chromium 161
+
+- **Status:** Open. No change in the game; wait for a fix in Chromium or Babylon.js.
+- **Evidence:** Seen on 2026-12-25 on Linux with an Intel Iris Xe and OpenGL (`--use-angle=gl`). Chromium
+  161.0.8219.4, which Playwright 1.66.1 installs, refuses the shadow shader of Babylon.js 9.40.0 and 9.39.0 with
+  "sampler count is above the per-stage limit". The named parameter is a list of 64 vectors, not a sampler, and
+  renaming it changes nothing. The ground, the bushes and the houses are then not drawn. The same Chromium
+  draws everything with Vulkan and in software, and so does Google Chrome 159.0.8154.112 with OpenGL.
+- **Impact:** None in Chrome 159. If Chrome 161 is released with this fault, players whose browser uses OpenGL
+  see a garden without ground and houses. The automated tests draw in software and do not notice it.
+- **Alternatives:** Replace the unused part of the shadow shader in the game. That would depend on the inner
+  text of Babylon.js and could break with every update.
+- **Next review:** At the next Babylon.js or Playwright update, and at the latest when Chrome 161 is released:
+  start the game in that browser with a real graphics card. If the ground is missing, use the alternative.

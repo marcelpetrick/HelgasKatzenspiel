@@ -222,7 +222,7 @@ frame costs, how long loading takes and whether anything is left behind; `--help
 
 ```sh
 node scripts/perf.mjs --scenario late --runs 5           # the largest game: 16 cats in the wood
-node scripts/perf.mjs --scenario start,play,late --headed --gpu   # with the real graphics card
+node scripts/perf.mjs --scenario start,play,late --gpu --channel chrome   # with the real graphics card
 ```
 
 Versions 0.19.17 to 0.19.20 mark the materials only once while loading, draw only the shadows and check only the
@@ -237,7 +237,14 @@ plants near the girl, and let cats of one colour share their shapes. Before (0.1
 | Memory, MB                         | 88.7 → 86.5  | 89.5 → 87.3          | 101 → 92            |
 
 They were measured on a busy Intel i9-12900H without a graphics card, so they say nothing about the frame rate on a real
-screen. The loading time of the 16 cats comes from a second series. The tests in
+screen. The loading time of the 16 cats comes from a second series.
+
+With the real graphics card of that computer (Intel Iris Xe, Google Chrome 159, no limit to the frame rate, median of
+3 runs), drawing one picture takes 11.9 ms instead of 20.6 ms on the start screen and 21.5 ms instead of 29.0 ms with
+the 16 cats. Playwright's own Chromium 161 does not draw everything there, see
+[HK-BROWSER-05](docs/maintenance-deferrals.md#hk-browser-05--missing-ground-and-houses-in-chromium-161).
+
+The tests in
 [`tests/render/frame.test.ts`](tests/render/frame.test.ts) keep the lists short and check that nothing that can be seen is missing.
 
 Other single steps are `npm test`, `npm run lint`, `npm run typecheck`, `npm run e2e` and
