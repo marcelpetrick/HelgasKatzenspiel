@@ -7,12 +7,13 @@
  */
 import '../support/canvas';
 import '../support/quiet';
-import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
 import { Frustum } from '@babylonjs/core/Maths/math.frustum';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import type { InstancedMesh } from '@babylonjs/core/Meshes/instancedMesh';
+import type { Node } from '@babylonjs/core/node';
 import { NullEngine, NullEngineOptions } from '@babylonjs/core/Engines/nullEngine';
 import { Game } from '../../src/core/game';
 import { bounds, groundY, type Place } from '../../src/core/world';
@@ -25,13 +26,24 @@ let world: World;
 /** The meshes that went into the shadow map in the last frame. */
 let casting: readonly AbstractMesh[] = [];
 
-beforeAll(() => {
+// The first test builds the world and the others go on in it, because each world needs about 100 MB. It is not built
+// before all tests: that would be credited to none of them, and the mutation tests would then need every test for nearly
+// every change in src/render.
+let built = false;
+beforeEach(() => {
+  if (built) return;
+  built = true;
   engine = new NullEngine(screen);
   game = new Game(7, 6);
   world = new World(engine, game);
   const map = shadows().getShadowMap()!;
   const choose = map.getCustomRenderList;
   map.getCustomRenderList = (...args) => (casting = [...(choose?.(...args) ?? casters())]);
+});
+
+afterEach(() => {
+  world.camera.fov = 0.72;
+  game.girl.backpack = [];
 });
 
 afterAll(() => {
@@ -72,11 +84,12 @@ function* corners(mesh: AbstractMesh): Generator<Vector3> {
 
 const shadows = () => (world.scene.getLightByName('sun') as DirectionalLight).getShadowGenerator()!;
 const casters = () => shadows().getShadowMap()!.renderList!;
-/** Every caster with a corner inside the shadow map, by a plain look at all of them. */
+/** Every caster that is not hidden and has a corner inside the shadow map, by a plain look at all of them. */
 function reachingTheMap(): AbstractMesh[] {
   const sun = shadows().getTransformMatrix();
   const p = new Vector3();
   return casters().filter((mesh) => {
+    if (!mesh.isEnabled()) return false;
     for (const corner of corners(mesh)) {
       Vector3.TransformCoordinatesToRef(corner, sun, p);
       if (Math.max(Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)) <= 1) return true;
@@ -112,10 +125,6 @@ describe('the picture', () => {
     const { data, length } = world.scene.getActiveMeshCandidates();
     return data.slice(0, length);
   }
-
-  afterEach(() => {
-    world.camera.fov = 0.72;
-  });
 
   const WINDOWS: readonly [width: number, height: number][] = [
     [1280, 720],
@@ -244,7 +253,6 @@ describe('many cats', () => {
     world.update(0.1, false);
     world.render();
     for (const meshes of [active(), casting]) expect(meshes.filter((m) => m.name === 'catSkull')).toHaveLength(game.cats.length);
-    game.girl.backpack = [];
   });
 });
 
@@ -281,6 +289,18 @@ describe('shadows', () => {
       expectShortList();
       expect(casting.some((mesh) => !before.has(mesh))).toBe(true);
     }
+  });
+
+  it('come from decorations in the very frame in which these are put up', () => {
+    visit('house', 2045, 0);
+    const hidden = casters().filter((mesh) => !mesh.isEnabled());
+    expect(names(hidden.filter((mesh) => casting.includes(mesh)))).toEqual([]);
+    for (const mesh of hidden) for (let node: Node | null = mesh; node; node = node.parent) node.setEnabled(true);
+    world.render();
+    const near = new Set(reachingTheMap());
+    expect(hidden.filter((mesh) => near.has(mesh)).length).toBeGreaterThan(10);
+    expectShortList();
+    for (const mesh of hidden) mesh.setEnabled(false);
   });
 
   it('also come from trees that are outside the picture themselves', () => {

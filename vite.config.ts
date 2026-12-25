@@ -10,6 +10,7 @@ const unitTests = {
   environment: 'node' as const,
   // Building the garden or starting a script takes about a second, but more than Vitest's five on a busy computer.
   testTimeout: 30_000,
+  hookTimeout: 60_000,
 };
 const coreThresholds = { statements: 95, branches: 99, functions: 95, lines: 99 };
 
