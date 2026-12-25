@@ -85,6 +85,42 @@ describe('check-newest.sh', () => {
   });
 });
 
+describe('check-mutation-run.sh', () => {
+  const answer = (line: string) => {
+    const asked = fakeGh(`echo '${line}'`);
+    return { ...run('check-mutation-run.sh', ['abc123'], {}), asked };
+  };
+
+  it('lets a commit with a green run be released', () => {
+    const { status, output, asked } = answer('completed success https://example.org/run/1');
+    expect(status).toBe(0);
+    expect(output).toBe('The Mutation run for commit abc123 is green: https://example.org/run/1\n');
+    expect(asked()).toHaveLength(1);
+    expect(asked()[0]).toContain('run list --repo someone/game --workflow mutation.yml --commit abc123 --limit 1');
+  });
+
+  it.each([
+    ['queued  https://example.org/run/2', 'is not finished (queued): https://example.org/run/2 Wait until it is green'],
+    ['in_progress  https://example.org/run/2', 'is not finished (in_progress): https://example.org/run/2 Wait until it is green'],
+    ['completed failure https://example.org/run/3', 'ended with "failure": https://example.org/run/3'],
+    ['completed cancelled https://example.org/run/3', 'ended with "cancelled": https://example.org/run/3'],
+  ])('stops the release for "%s"', (line, message) => {
+    const { status, output } = answer(line);
+    expect(status).toBe(1);
+    expect(output).toMatch(/^::error title=/);
+    expect(output).toContain(`The Mutation run for commit abc123 ${message}`);
+  });
+
+  it('stops the release when there is no run, or GitHub cannot be asked', () => {
+    fakeGh('true');
+    const none = run('check-mutation-run.sh', ['abc123'], {});
+    expect(none.status).toBe(1);
+    expect(none.output).toContain('There is no Mutation run for commit abc123');
+    fakeGh('exit 4');
+    expect(run('check-mutation-run.sh', ['abc123'], {}).status).not.toBe(0);
+  });
+});
+
 describe('fetch-mutation-summary.sh', () => {
   const summary = () => join(clone, 'reports/mutation-summary.json');
   const github = (runs: string, artifact: string, download = 'mkdir -p reports && echo new >reports/mutation-summary.json') =>

@@ -145,10 +145,11 @@ run `docker login ghcr.io` with a token that has `read:packages` before pulling.
 
 ## Releases
 
-Pushing a tag `vX.Y.Z` on `main`, newer than all published releases and matching `package.json`, runs
-the whole pipeline and publishes a GitHub release with the zipped static site
-(`helgas-katzenspiel-X.Y.Z-web.zip` plus its SHA-256). Unzip it and serve the folder with any static
-web server. The Docker image follows in a separate job; the Release workflow shows whether both jobs
+First wait until the [Mutation](.github/workflows/mutation.yml) run of the commit is green: the release
+stops with a message when that run is missing, not finished or failed. Then push a tag `vX.Y.Z` on `main`,
+newer than all published releases and matching `package.json`. It runs the whole pipeline and publishes a
+GitHub release with the zipped static site (`helgas-katzenspiel-X.Y.Z-web.zip` plus its SHA-256). Unzip it
+and serve the folder with any static web server. The Docker image follows in a separate job; the Release workflow shows whether both jobs
 have succeeded.
 
 Every push to `main` also builds the static site with [`pages.yml`](.github/workflows/pages.yml) and
@@ -218,15 +219,16 @@ Other single steps are `npm test`, `npm run lint`, `npm run typecheck`, `npm run
 
 ## Scripts
 
-| Script                                                                   | Purpose                                                            |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| [`localPipeline.sh`](localPipeline.sh)                                   | the quality gate above; `--help` lists the stages                  |
-| [`scripts/docker-check.sh`](scripts/docker-check.sh) `[tag]`             | builds the image, starts it on a free port, checks page and bundle |
-| [`scripts/screenshot.mjs`](scripts/screenshot.mjs) `[url] [outDir]`      | retakes the README screenshots from a running game                 |
-| [`scripts/coverage-badges.mjs`](scripts/coverage-badges.mjs)             | writes the data of the coverage and mutation badges for Pages      |
-| [`scripts/mutation-gate.mjs`](scripts/mutation-gate.mjs)                 | adds up the mutation results and checks the 80% minimum            |
-| [`scripts/fetch-mutation-summary.sh`](scripts/fetch-mutation-summary.sh) | gets the newest mutation score on `main` for the badge             |
-| [`scripts/check-newest.sh`](scripts/check-newest.sh)                     | tells Pages whether its commit is still the newest one on `main`   |
+| Script                                                                      | Purpose                                                            |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [`localPipeline.sh`](localPipeline.sh)                                      | the quality gate above; `--help` lists the stages                  |
+| [`scripts/docker-check.sh`](scripts/docker-check.sh) `[tag]`                | builds the image, starts it on a free port, checks page and bundle |
+| [`scripts/screenshot.mjs`](scripts/screenshot.mjs) `[url] [outDir]`         | retakes the README screenshots from a running game                 |
+| [`scripts/coverage-badges.mjs`](scripts/coverage-badges.mjs)                | writes the data of the coverage and mutation badges for Pages      |
+| [`scripts/mutation-gate.mjs`](scripts/mutation-gate.mjs)                    | adds up the mutation results and checks the 80% minimum            |
+| [`scripts/fetch-mutation-summary.sh`](scripts/fetch-mutation-summary.sh)    | gets the newest mutation score on `main` for the badge             |
+| [`scripts/check-newest.sh`](scripts/check-newest.sh)                        | tells Pages whether its commit is still the newest one on `main`   |
+| [`scripts/check-mutation-run.sh`](scripts/check-mutation-run.sh) `<commit>` | tells the release whether the mutation tests of a commit are green |
 
 ## Project layout
 

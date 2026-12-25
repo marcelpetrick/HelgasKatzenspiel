@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: write
+  # Read the result of the Mutation workflow.
+  actions: read
 
 # Serialize releases: a newer tag must not publish while an older tag is still being checked.
 concurrency:
@@ -53,6 +55,12 @@ jobs:
               exit 1
             fi
           done <<< "$published_tags"
+
+      # They run for every push to main, separately from the pipeline below, because they take long.
+      - name: Check that the mutation tests of this commit are green
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/check-mutation-run.sh "$(git rev-parse HEAD)"
 
       - run: npm ci
 

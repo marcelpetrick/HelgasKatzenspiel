@@ -71,6 +71,7 @@ explizit importieren.
   in `scripts/mutation-shards.mjs` eintragen.
 - Neue Dateien bekommen den SPDX-Header (GPL-3.0-or-later, Marcel Petrick).
 - Pushen nach `main` ist erlaubt, wenn die Pipeline grün ist. Releases entstehen über Tags `vX.Y.Z`
-  (Workflow `release.yml`); erst nach einem erfolgreichen Release landet
+  (Workflow `release.yml`), aber erst, wenn der Mutation-Lauf für genau diesen Commit grün ist; sonst
+  bricht der Workflow mit einer Meldung ab. Erst nach einem erfolgreichen Release landet
   das Docker-Image auf ghcr (ebenfalls `release.yml`; `docker.yml` baut und prüft nur).
 - Das Spiel nur dann in Firefox öffnen, wenn der Nutzer es ausdrücklich sagt — nie von selbst zwischendurch.
