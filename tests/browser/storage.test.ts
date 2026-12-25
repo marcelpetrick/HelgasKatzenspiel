@@ -75,3 +75,12 @@ it('detects an updated save when it first acquires the play lock', async () => {
     window.dispatchEvent(new Event('pagehide'));
   }
 });
+
+it('gives the play lock back when the page closes before the lock is granted', async () => {
+  const left = vi.fn();
+  const claim = guardTabs(left).claim(saveRevision());
+  window.dispatchEvent(new Event('pagehide'));
+  await expect(claim).resolves.toBe('busy');
+  expect(left).not.toHaveBeenCalled();
+  await expect(navigator.locks.request('helgas-katzenspiel/playing', { ifAvailable: true }, (lock) => lock !== null)).resolves.toBe(true);
+});

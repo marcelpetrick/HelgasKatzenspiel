@@ -19,6 +19,7 @@ it('varies the interaction hint when hands are full or a toy is on the ground', 
   expect(TEXT.prompt({ kind: 'door', building: BUILDINGS[0] }, false)).toContain('Haus');
   const toy = game.pushToy({ kind: 'yarn', x: 25, z: 0, place: 'garden' });
   expect(TEXT.prompt({ kind: 'toy', toy }, false)).toContain('Wollknäuel');
+  expect(TEXT.prompt({ kind: 'toy', toy: { ...toy, kind: 'retired-toy' as typeof toy.kind } }, false)).toBe('Enter: Spielzeug aufheben');
   expect(TEXT.noToy('lying')).toContain('auf dem Boden');
 });
 
