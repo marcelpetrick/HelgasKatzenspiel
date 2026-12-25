@@ -32,6 +32,8 @@ it('keeps the saved game when a reset is cancelled, then waits for another playe
   expect(saveGame(saved)).toBe(true);
   await claimed.promise;
   const app = new App(canvas, panel);
+  // Small pictures: without a graphics card, drawing would keep the browser from doing anything else.
+  app.engine.setHardwareScalingLevel(8);
   const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
   try {
     await page.getByRole('button', { name: TEXT.newGame }).click();

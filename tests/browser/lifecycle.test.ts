@@ -23,9 +23,11 @@ async function currentApp(previous?: App): Promise<App> {
       const app = player?.__katzen?.app;
       const error = frame?.contentDocument?.documentElement.dataset.bootstrapError;
       expect(app !== undefined && app !== previous, error ?? 'The embedded game did not finish starting').toBe(true);
+      // These tests are about starting, not drawing, which would slow down loading the page again.
+      app!.engine.stopRenderLoop();
       return app!;
     },
-    { timeout: 60_000 },
+    { timeout: 25_000 },
   );
 }
 
@@ -62,7 +64,7 @@ it('reloads a stale title screen with the new save, resumes play, and can reset 
   expect(restarted.game.money).toBe(0);
   expect(hasSave()).toBe(false);
   expect(frame!.contentDocument?.querySelector('.title-screen button')?.textContent).toBe(TEXT.start);
-}, 240_000);
+}, 60_000);
 
 it('allows Enter on the title and keeps action keys away from buttons and repeated events', async () => {
   const app = await startFrame();
@@ -88,7 +90,7 @@ it('allows Enter on the title and keeps action keys away from buttons and repeat
   targetKey(player, 'F2');
   targetKey(player, 'Escape');
   expect(app.school.isOpen).toBe(false);
-}, 180_000);
+}, 50_000);
 
 it('reloads a page restored from the back-forward cache before it can claim a play lock', async () => {
   const app = await startFrame();

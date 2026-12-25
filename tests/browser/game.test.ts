@@ -12,12 +12,16 @@ beforeAll(async () => {
   localStorage.clear();
   document.body.insertAdjacentHTML('beforeend', '<canvas id="stage"></canvas><div id="ui"></div>');
   await import('../../src/main');
+  const { engine } = window.__katzen.app;
+  // Without a graphics card a full picture takes seconds. The tests would run far ahead of the drawing and
+  // then have to wait for all of it, so the pictures are small.
+  engine.setHardwareScalingLevel(8);
   await page.getByRole('button', { name: 'Los geht’s!' }).click();
   await vi.waitFor(() => {
     expect(document.querySelector('.title-screen')).toBeNull();
   });
-  window.__katzen.app.engine.stopRenderLoop();
-}, 180_000);
+  engine.stopRenderLoop();
+}, 45_000);
 
 afterAll(() => {
   window.dispatchEvent(new Event('pagehide'));
