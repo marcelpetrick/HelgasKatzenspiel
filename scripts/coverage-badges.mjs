@@ -3,8 +3,8 @@
 
 /**
  * Writes the data of the README badges (line coverage, branch coverage, mutation score) into dist/coverage.
- * Needs the report of `npm run coverage:all`. The mutation summary comes from the Mutation workflow; without
- * one the badge says so instead of showing a number.
+ * Needs the report of `npm run coverage:all`. The mutation summary comes from the newest completed Mutation
+ * run; if that run has none, the badge says "unknown" instead of showing an older number.
  */
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -34,10 +34,10 @@ for (const metric of ['lines', 'branches']) {
   await writeBadge(metric, label, share(label, covered, count), covered * 100 >= count * 99 ? 'brightgreen' : 'red');
 }
 if (mutation) {
-  const { killed, eligible, minimum } = mutation;
-  const message = share('mutation score', killed, eligible);
-  await writeBadge('mutation', 'mutation score', message, killed * 100 >= eligible * minimum ? 'brightgreen' : 'red');
+  const { killed, mutants, minimum } = mutation;
+  const message = share('mutation score', killed, mutants);
+  await writeBadge('mutation', 'mutation score', message, killed * 100 >= mutants * minimum ? 'brightgreen' : 'red');
 } else {
-  await writeBadge('mutation', 'mutation score', 'not measured yet', 'lightgrey');
+  await writeBadge('mutation', 'mutation score', 'unknown', 'lightgrey');
 }
 await writeFile(`${outputPath}/summary.json`, JSON.stringify({ total, mutation }) + '\n');
